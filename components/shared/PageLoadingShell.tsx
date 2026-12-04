@@ -21,23 +21,23 @@ export function PageLoadingShell() {
             variants={shouldReduceMotion ? reducedContentStagger : contentStagger}
             initial="hidden"
             animate="visible"
-            className="mx-auto w-full max-w-6xl px-5 pb-20 pt-28 text-white md:px-8 lg:px-12"
+            className="mx-auto w-full max-w-6xl px-5 pb-20 pt-28 text-zinc-950 md:px-8 lg:px-12"
         >
             <motion.div
                 variants={itemVariant}
-                className="mb-5 h-4 w-24 rounded-full bg-white/10"
+                className="mb-5 h-4 w-24 rounded-full bg-zinc-950/10"
             />
 
             <motion.div
                 variants={itemVariant}
-                className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950"
+                className="relative overflow-hidden rounded-xl border border-zinc-950/10 bg-white"
             >
                 <div className="motion-image-skeleton aspect-[16/10] md:aspect-[16/7]" />
             </motion.div>
 
             <motion.div variants={itemVariant} className="py-7">
                 <div className="mb-4 h-4 w-28 rounded-full bg-emerald-300/20" />
-                <div className="h-10 max-w-2xl rounded-lg bg-white/10 md:h-14" />
+                <div className="h-10 max-w-2xl rounded-lg bg-zinc-950/10 md:h-14" />
                 <div className="mt-4 grid gap-2">
                     {loadingRows.map((width) => (
                         <motion.div
@@ -52,7 +52,7 @@ export function PageLoadingShell() {
                                 ease: easeCurve,
                                 repeat: Infinity,
                             }}
-                            className={`h-3 rounded-full bg-white/10 ${width}`}
+                            className={`h-3 rounded-full bg-zinc-950/10 ${width}`}
                         />
                     ))}
                 </div>

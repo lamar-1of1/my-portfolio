@@ -9,8 +9,7 @@ import {
     FolderKanban,
     Mail,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { TopBlur } from '@/components/shared/TopBlur'
+import { AnimatePresence, motion } from 'framer-motion'
 import { scrollToHash } from '@/lib/smooth-scroll'
 const navItems = [
     {
@@ -105,7 +104,7 @@ function NavbarMetaBadge() {
     return (
         <div
             aria-label={`Location Barbados and local time ${formattedTime}`}
-            className="flex h-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap text-xs font-medium text-white/65"
+            className="flex h-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap text-xs font-medium text-zinc-950/65"
         >
             <Image
                 src="/flag_bb.svg.png"
@@ -114,15 +113,16 @@ function NavbarMetaBadge() {
                 height={12}
                 className="h-3 w-[18px] shrink-0 rounded-[2px] object-cover"
             />
-            <span className="font-medium text-white/75">Barbados</span>
-            <span className="font-bold text-white/20">{'//'}</span>
-            <time className="tabular-nums text-white/60">{formattedTime}</time>
+            <span className="font-medium text-zinc-950/75">Barbados</span>
+            <span className="font-bold text-zinc-950/20">{'//'}</span>
+            <time className="tabular-nums text-zinc-950/60">{formattedTime}</time>
         </div>
     )
 }
 export default function Navbar() {
     const [activeSection, setActiveSection] = useState('home')
     const [hoveredSection, setHoveredSection] = useState<string | null>(null)
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
     const pathname = usePathname()
     const highlightedSection = hoveredSection || activeSection
     const desktopNavItems = navItems
@@ -142,7 +142,7 @@ export default function Navbar() {
 
             if (!target) return
 
-            const navOffset = window.matchMedia('(min-width: 768px)').matches ? 72 : 20
+            const navOffset = window.matchMedia('(min-width: 768px)').matches ? 72 : 68
             const targetTop =
                 target.getBoundingClientRect().top + window.scrollY - navOffset
 
@@ -272,10 +272,37 @@ export default function Navbar() {
         window.addEventListener('keydown', handleKeyDown)
         return () => window.removeEventListener('keydown', handleKeyDown)
     }, [])
+    useEffect(() => {
+        if (!isMenuOpen) return
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsMenuOpen(false)
+        }
+        const desktopQuery = window.matchMedia('(min-width: 768px)')
+        const handleDesktopChange = (event: MediaQueryListEvent) => {
+            if (event.matches) setIsMenuOpen(false)
+        }
+
+        window.addEventListener('keydown', handleKeyDown)
+        desktopQuery.addEventListener('change', handleDesktopChange)
+        // Stop the page scrolling behind the open menu.
+        const root = document.documentElement
+        const previousOverflow = root.style.overflow
+        root.style.overflow = 'hidden'
+
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown)
+            desktopQuery.removeEventListener('change', handleDesktopChange)
+            root.style.overflow = previousOverflow
+        }
+    }, [isMenuOpen])
+
     const handleNavClick = (
         event: MouseEvent<HTMLAnchorElement>,
         item: (typeof navItems)[number],
     ) => {
+        setIsMenuOpen(false)
+
         if (pathname !== '/') {
             setActiveSection(item.id)
             return
@@ -290,17 +317,15 @@ export default function Navbar() {
     }
     return (
         <>
-            <TopBlur height={40} className="mx-5 !top-0 md:!top-16" />
-
             {/* Desktop Navbar */}
-            <div className="fixed left-5 right-5 top-0 z-[100] hidden border-b border-dashed border-white/10 bg-zinc-950/80 backdrop-blur-xl md:block">
+            <div className="fixed left-5 right-5 top-0 z-[100] hidden border-b border-dashed border-zinc-950/10 bg-zinc-50 md:block">
                 <nav className="mx-auto flex h-16 w-full max-w-7xl items-stretch px-3 lg:px-6 xl:px-8">
                     {/* Brand */}
-                    <div className="flex items-center justify-center border-r border-dashed border-white/10 pr-3 lg:pr-5 xl:pr-8">
+                    <div className="flex items-center justify-center border-r border-dashed border-zinc-950/10 pr-3 lg:pr-5 xl:pr-8">
                         <Link
                             href="/#home"
                             onClick={(event) => handleNavClick(event, navItems[0])}
-                            className="group/brand flex min-w-0 items-center gap-3 text-white transition-colors hover:text-white/85"
+                            className="group/brand flex min-w-0 items-center gap-3 text-zinc-950 transition-colors hover:text-zinc-950/85"
                         >
                             <Image
                                 src="/icon-gif.gif"
@@ -308,7 +333,7 @@ export default function Navbar() {
                                 width={36}
                                 height={36}
                                 unoptimized
-                                className="h-9 w-9 shrink-0"
+                                className="h-9 w-9 shrink-0 rounded-lg"
                             />
                         </Link>
                     </div>
@@ -326,12 +351,12 @@ export default function Navbar() {
                                     onClick={(event) => handleNavClick(event, item)}
                                     onMouseEnter={() => setHoveredSection(item.id)}
                                     onMouseLeave={() => setHoveredSection(null)}
-                                    className={`group relative flex h-full min-w-0 items-center gap-1.5 px-2 text-[13px] font-medium transition-colors duration-200 lg:gap-2 xl:text-sm ${isHighlighted ? 'text-white' : 'text-white/55 hover:text-white/90'}`}
+                                    className={`group relative flex h-full min-w-0 items-center gap-1.5 px-2 text-[13px] font-medium transition-colors duration-200 lg:gap-2 xl:text-sm ${isHighlighted ? 'text-zinc-950' : 'text-zinc-950/55 hover:text-zinc-950/90'}`}
                                 >
                                     {isHighlighted && (
                                         <motion.span
                                             layoutId="desktop-nav-highlight"
-                                            className="absolute inset-x-0 inset-y-3 rounded-3xl border border-white/10 bg-white/[0.03]"
+                                            className="absolute inset-x-0 inset-y-3 rounded-3xl border border-zinc-950/10 bg-zinc-950/[0.03]"
                                             transition={selectionSpring}
                                         />
                                     )}
@@ -342,12 +367,12 @@ export default function Navbar() {
                                     >
                                         <Icon
                                             size={16}
-                                            className={`transition-colors duration-200 ${isActive ? 'text-emerald-400' : 'text-white/40 group-hover:text-white/70'}`}
+                                            className={`transition-colors duration-200 ${isActive ? 'text-emerald-600' : 'text-zinc-950/40 group-hover:text-zinc-950/70'}`}
                                         />
                                     </motion.span>
                                     <span className="relative z-10 truncate">{item.label}</span>
                                     <kbd
-                                        className={`relative z-10 hidden h-6 min-w-[24px] items-center justify-center rounded-full border p-1 font-sans text-[11px] font-semibold leading-none transition-colors lg:inline-flex ${isActive ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-400' : 'border-white/10 bg-black/[0.055] text-white/35 group-hover:text-white/55'}`}
+                                        className={`relative z-10 hidden h-6 min-w-[24px] items-center justify-center rounded-full border p-1 font-sans text-[11px] font-semibold leading-none transition-colors lg:inline-flex ${isActive ? 'border-emerald-500/30 bg-emerald-400/10 text-emerald-600' : 'border-zinc-950/10 bg-zinc-950/[0.04] text-zinc-950/35 group-hover:text-zinc-950/55'}`}
                                     >
                                         {item.keybind}
                                     </kbd>
@@ -357,75 +382,135 @@ export default function Navbar() {
                     </div>
 
                     {/* Meta Badge */}
-                    <div className="hidden min-w-0 items-center justify-center border-l border-dashed border-white/10 px-5 xl:flex xl:px-8">
+                    <div className="hidden min-w-0 items-center justify-center border-l border-dashed border-zinc-950/10 px-5 xl:flex xl:px-8">
                         <NavbarMetaBadge />
                     </div>
 
                 </nav>
             </div>
 
-            {/* Mobile Tab Bar */}
-            <div
-                className="fixed inset-x-0 bottom-0 z-[100] px-4 pt-2 md:hidden"
-                style={{ paddingBottom: 'max(0.6rem, env(safe-area-inset-bottom))' }}
-            >
-                <nav
-                    aria-label="Mobile navigation"
-                    className="mx-auto grid h-12 w-full max-w-[18rem] grid-cols-4 gap-1 rounded-full border border-white/10 bg-zinc-950/85 p-1 shadow-[0_18px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
-                >
-                    {navItems.map((item) => {
-                        const Icon = item.icon
-                        const isActive = activeSection === item.id
+            {/* Mobile Top Bar */}
+            <div className="fixed left-5 right-5 top-0 z-[100] md:hidden">
+                <div className="relative flex h-14 items-center justify-between border-b border-dashed border-zinc-950/10 bg-zinc-50 px-3">
+                    <Link
+                        href="/#home"
+                        onClick={(event) => handleNavClick(event, navItems[0])}
+                        aria-label="Home"
+                        className="flex items-center"
+                    >
+                        <Image
+                            src="/icon-gif.gif"
+                            alt="Lamar logo"
+                            width={32}
+                            height={32}
+                            unoptimized
+                            className="h-8 w-8 shrink-0 rounded-lg"
+                        />
+                    </Link>
 
-                        return (
-                            <Link
-                                key={item.id}
-                                href={item.href}
-                                aria-label={item.label}
-                                aria-current={isActive ? 'page' : undefined}
-                                onClick={(event) => handleNavClick(event, item)}
-                                className={`group relative flex h-10 min-w-0 items-center justify-center rounded-full transition-colors duration-200 ${isActive ? 'text-white' : 'text-white/55 active:text-white'}`}
+                    <button
+                        type="button"
+                        onClick={() => setIsMenuOpen((open) => !open)}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-menu"
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                        className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-full text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/20"
+                    >
+                        {/* Menu icon (long line over a shorter right-aligned one); swaps to a matching X when open. */}
+                        <AnimatePresence initial={false} mode="wait">
+                            <motion.svg
+                                key={isMenuOpen ? 'close' : 'menu'}
+                                aria-hidden="true"
+                                width={24}
+                                height={24}
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.5}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                initial={{ opacity: 0, rotate: isMenuOpen ? -45 : 45 }}
+                                animate={{ opacity: 1, rotate: 0 }}
+                                exit={{ opacity: 0, rotate: isMenuOpen ? 45 : -45 }}
+                                transition={{ duration: 0.15 }}
                             >
-                                {isActive && (
-                                    <motion.span
-                                        layoutId="mobile-tab-highlight"
-                                        className="absolute inset-0 rounded-full border border-emerald-400/20 bg-white/[0.075] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                                        transition={selectionSpring}
-                                    />
-                                )}
-                                {isActive && (
-                                    <motion.span
-                                        key={`${item.id}-select-pulse`}
-                                        className="absolute inset-1 rounded-full bg-emerald-400/15"
-                                        initial={{ opacity: 0.42, scale: 0.66 }}
-                                        animate={{ opacity: 0, scale: 1.2 }}
+                                <path d={isMenuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 9h16M10 15h10'} />
+                            </motion.svg>
+                        </AnimatePresence>
+                    </button>
+                </div>
+
+            </div>
+
+            {/* Mobile menu: full-height sheet under the top bar */}
+            <AnimatePresence>
+                {isMenuOpen && (
+                    <motion.nav
+                        id="mobile-menu"
+                        aria-label="Mobile navigation"
+                        initial={{ opacity: 0, y: -12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="fixed inset-x-5 bottom-0 top-14 z-[99] flex flex-col overflow-y-auto overscroll-contain bg-zinc-50 px-3 pb-8 pt-6 md:hidden"
+                    >
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+                            Menu
+                        </p>
+
+                        <ul className="mt-4 border-t border-zinc-950/10">
+                            {navItems.map((item, index) => {
+                                const isActive = activeSection === item.id
+
+                                return (
+                                    <motion.li
+                                        key={item.id}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
                                         transition={{
-                                            duration: 0.42,
+                                            duration: 0.3,
+                                            delay: 0.04 + index * 0.04,
                                             ease: [0.22, 1, 0.36, 1],
                                         }}
-                                    />
-                                )}
+                                        className="border-b border-zinc-950/10"
+                                    >
+                                        <Link
+                                            href={item.href}
+                                            aria-current={isActive ? 'page' : undefined}
+                                            onClick={(event) => handleNavClick(event, item)}
+                                            className="flex items-baseline gap-4 py-5"
+                                        >
+                                            <span
+                                                className={`w-6 text-xs font-semibold tabular-nums ${isActive ? 'text-emerald-600' : 'text-zinc-400'}`}
+                                            >
+                                                {(index + 1).toString().padStart(2, '0')}
+                                            </span>
+                                            <span
+                                                className={`text-[2rem] font-semibold leading-none tracking-[-0.03em] ${isActive ? 'text-zinc-950' : 'text-zinc-950/45'}`}
+                                            >
+                                                {item.label}
+                                            </span>
+                                        </Link>
+                                    </motion.li>
+                                )
+                            })}
+                        </ul>
 
-                                <motion.span
-                                    className="relative z-10 flex"
-                                    animate={{
-                                        y: isActive ? -1.5 : 0,
-                                        scale: isActive ? 1.1 : 1,
-                                    }}
-                                    whileTap={{ scale: 0.9 }}
-                                    transition={iconSpring}
-                                >
-                                    <Icon
-                                        size={18}
-                                        strokeWidth={2.1}
-                                        className={`transition-colors duration-200 ${isActive ? 'text-emerald-400' : 'text-white/50 group-active:text-white'}`}
-                                    />
-                                </motion.span>
+                        <div className="mt-auto pt-10">
+                            <Link
+                                href="/#contact"
+                                onClick={(event) => handleNavClick(event, navItems[3])}
+                                className="flex h-12 items-center justify-center rounded-full bg-zinc-950 text-sm font-semibold text-white"
+                            >
+                                Let&apos;s talk
                             </Link>
-                        )
-                    })}
-                </nav>
-            </div>
+                            <div className="mt-5 flex justify-center">
+                                <NavbarMetaBadge />
+                            </div>
+                        </div>
+                    </motion.nav>
+                )}
+            </AnimatePresence>
         </>
     )
 }

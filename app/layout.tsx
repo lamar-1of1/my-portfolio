@@ -50,6 +50,23 @@ export const metadata: Metadata = {
     },
 };
 
+// On a page reload, start at the top: drop any #section left in the URL by an
+// earlier nav click, and stop the browser restoring the old scroll position.
+// Runs before the page paints, so there is no jump. Normal links to #sections still work.
+const resetScrollOnReload = `(function () {
+    try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!nav || nav.type !== "reload") return;
+        history.scrollRestoration = "manual";
+        if (location.hash) {
+            history.replaceState(history.state, "", location.pathname + location.search);
+        }
+        window.scrollTo(0, 0);
+        // Leave restoration manual for this visit: switching it back to "auto"
+        // makes the browser jump to a stale saved position.
+    } catch (error) {}
+})();`;
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -58,6 +75,8 @@ export default function RootLayout({
     return (
         <html
             lang="en"
+            // Browser extensions (e.g. VPNs) add attributes to <html> before React loads.
+            suppressHydrationWarning
             className={cn(
                 "h-full",
                 "antialiased",
@@ -65,7 +84,10 @@ export default function RootLayout({
                 interSans.variable,
             )}
         >
-            <body className="bg-black text-white">
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: resetScrollOnReload }} />
+            </head>
+            <body className="bg-zinc-50 text-zinc-950">
                 <SmoothScroll />
                 <Navbar />
 

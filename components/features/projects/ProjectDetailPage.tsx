@@ -26,7 +26,6 @@ import {
     fadeUp,
     reducedContentStagger,
 } from "@/lib/motion";
-import { GithubIcon } from "hugeicons-react";
 
 const PROJECT_FILTER_ALL = "All";
 const OTHER_PROJECTS_INITIAL_COUNT = 2;
@@ -36,14 +35,15 @@ function getProjectStatusClass(status: string) {
     const normalizedStatus = status.toLowerCase();
 
     if (normalizedStatus === "new") {
-        return "border-emerald-500/25 bg-emerald-400 text-white";
+        return "border-emerald-500/25 bg-emerald-400 text-zinc-950";
     }
 
     if (normalizedStatus.includes("progress")) {
-        return "border-amber-400/25 bg-amber-400 text-white";
+        return "border-amber-500/25 bg-amber-400 text-zinc-950";
     }
 
-    return "border-white/10 bg-white/[0.035] text-zinc-300";
+    // Other statuses (e.g. "Paused"): solid so it stays readable over the cover image.
+    return "border-zinc-950/10 bg-white text-zinc-700";
 }
 
 function DetailRow({
@@ -61,13 +61,13 @@ function DetailRow({
         <motion.section
             id={id}
             variants={variants}
-            className="grid scroll-mt-28 gap-5 border-t border-dashed border-white/10 py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10"
+            className="grid scroll-mt-28 gap-5 border-t border-dashed border-zinc-950/10 py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10"
         >
-            <h2 className="text-sm font-semibold tracking-tight text-white">
+            <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
                 {title}
             </h2>
 
-            <div className="max-w-xl text-sm leading-7 text-zinc-400">
+            <div className="max-w-xl text-sm leading-7 text-zinc-600">
                 {children}
             </div>
         </motion.section>
@@ -86,7 +86,7 @@ export function ProjectDetailPage({
     const staggerVariants = shouldReduceMotion
         ? reducedContentStagger
         : contentStagger;
-    const isExternalLiveUrl = /^https?:\/\//.test(project.liveUrl);
+    const isExternalLiveUrl = /^https?:\/\//.test(project.liveUrl ?? "");
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [projectSearchQuery, setProjectSearchQuery] = useState("");
     const [projectFilter, setProjectFilter] = useState(PROJECT_FILTER_ALL);
@@ -188,23 +188,23 @@ export function ProjectDetailPage({
             variants={staggerVariants}
             initial="hidden"
             animate="visible"
-            className="mx-auto w-full max-w-6xl px-0 pb-20 pt-24 text-white md:px-8 md:pt-28 lg:px-12"
+            className="mx-auto w-full max-w-6xl px-0 pb-20 pt-24 text-zinc-950 md:px-8 md:pt-28 lg:px-12"
         >
             <motion.div variants={itemVariants}>
                 <Link
                     href="/#featured-projects"
-                    className="mb-5 inline-flex items-center text-sm font-medium text-zinc-500 transition-all  hover:text-white"
+                    className="mb-5 inline-flex items-center text-sm font-medium text-zinc-500 transition-all  hover:text-zinc-950"
                 >
                     <CornerUpLeft size={14} />
                     <span className="text-zinc-500 ml-1">Back to</span>{" "}
-                    <span className="hover:text-white ml-1">Projects</span>
+                    <span className="hover:text-zinc-950 ml-1">Projects</span>
                 </Link>
             </motion.div>
 
             <article>
                 <motion.div
                     variants={itemVariants}
-                    className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950"
+                    className="relative overflow-hidden rounded-xl border border-zinc-950/10 bg-white"
                 >
                     <div className="relative aspect-[16/10] md:aspect-[16/7]">
                         <ProjectMedia
@@ -226,39 +226,32 @@ export function ProjectDetailPage({
                 </motion.div>
 
                 <motion.header variants={itemVariants} className="py-7">
-                    <p className="mb-3 text-sm font-medium text-emerald-300">
+                    <p className="mb-3 text-sm font-medium text-emerald-700">
                         {project.tag}
                     </p>
 
                     <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
                         <div>
-                            <h1 className="max-w-6xl font-semibold tracking-tight text-white text-2xl lg:text-4xl">
+                            <h1 className="max-w-6xl font-semibold tracking-tight text-zinc-950 text-2xl lg:text-4xl">
                                 {project.title}
                             </h1>
-                            <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400 md:text-base md:leading-7">
+                            <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 md:text-base md:leading-7">
                                 {project.subtitle}
                             </p>
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <Link
-                                href={project.liveUrl}
-                                target={isExternalLiveUrl ? "_blank" : undefined}
-                                rel={isExternalLiveUrl ? "noreferrer" : undefined}
-                                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
-                            >
-                                View website
-                                <ArrowUpRight size={15} />
-                            </Link>
-                            <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="GitHub"
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300"
-                            >
-                                <GithubIcon size={16} />
-                            </a>
+                            {project.liveUrl && (
+                                <Link
+                                    href={project.liveUrl}
+                                    target={isExternalLiveUrl ? "_blank" : undefined}
+                                    rel={isExternalLiveUrl ? "noreferrer" : undefined}
+                                    className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                                >
+                                    View website
+                                    <ArrowUpRight size={15} />
+                                </Link>
+                            )}
                         </div>
                     </div>
                 </motion.header>
@@ -279,17 +272,17 @@ export function ProjectDetailPage({
                                 // ["Timeline", project.timeline],
                             ].map(([label, value]) => (
                                 <div key={label}>
-                                    <dt className="mb-1 font-semibold text-zinc-600">
+                                    <dt className="mb-1 font-semibold text-zinc-500">
                                         {label}
                                     </dt>
-                                    <dd className="font-medium text-white">
+                                    <dd className="font-medium text-zinc-950">
                                         {value}
                                     </dd>
                                 </div>
                             ))}
                         </dl>
 
-                        <p className="mt-8 text-sm font-semibold text-zinc-600">
+                        <p className="mt-8 text-sm font-semibold text-zinc-500">
                             Tech Stack
                         </p>
 
@@ -297,7 +290,7 @@ export function ProjectDetailPage({
                             {project.techStack.map((tech) => (
                                 <span
                                     key={tech}
-                                    className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs font-semibold text-zinc-300"
+                                    className="rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-3 py-1.5 text-xs font-semibold text-zinc-700"
                                 >
                                     {tech}
                                 </span>
@@ -354,17 +347,17 @@ export function ProjectDetailPage({
                                                 href={credit.url}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-200"
+                                                className="group inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800"
                                             >
                                                 {credit.name}
                                                 <Link2
                                                     size={12}
-                                                    className="shrink-0 text-zinc-500 transition-colors group-hover:text-emerald-200"
+                                                    className="shrink-0 text-zinc-500 transition-colors group-hover:text-emerald-800"
                                                     aria-hidden="true"
                                                 />
                                             </Link>
                                         ) : (
-                                            <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs font-semibold text-white">
+                                            <span className="rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-3 py-1.5 text-xs font-semibold text-zinc-950">
                                                 {credit.name}
                                             </span>
                                         )}
@@ -389,7 +382,7 @@ export function ProjectDetailPage({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-                        className="fixed inset-0 z-40 cursor-default bg-black/50 backdrop-blur-sm"
+                        className="fixed inset-0 z-40 cursor-default bg-zinc-950/20 backdrop-blur-sm"
                         onClick={closeProjectSearch}
                     />
                 ) : null}
@@ -397,11 +390,11 @@ export function ProjectDetailPage({
 
             <motion.section
                 variants={itemVariants}
-                className="relative border-t border-dashed border-white/10 pt-9"
+                className="relative border-t border-dashed border-zinc-950/10 pt-9"
             >
                 <div className="relative z-50 mb-5">
                     <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
-                        <h2 className="text-sm font-semibold tracking-tight text-white">
+                        <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
                             Other Projects
                         </h2>
 
@@ -409,11 +402,11 @@ export function ProjectDetailPage({
                             <button
                                 type="button"
                                 onClick={() => setIsSearchOpen((current) => !current)}
-                                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-sm font-normal text-zinc-500 transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-200"
+                                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-zinc-950/10 bg-zinc-950/[0.03] px-3.5 text-sm font-normal text-zinc-500 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800"
                             >
                                 <Search size={16} />
                                 <span>Search projects</span>
-                                <span className="ml-1 rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[0.68rem] text-zinc-500">
+                                <span className="ml-1 rounded-md border border-zinc-950/10 bg-zinc-950/[0.04] px-1.5 py-0.5 text-[0.68rem] text-zinc-500">
                                     Ctrl K
                                 </span>
                             </button>
@@ -427,9 +420,9 @@ export function ProjectDetailPage({
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -8 }}
                                 transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-                                className="absolute left-0 right-0 top-full z-50 mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#151515] shadow-[0_18px_60px_rgba(0,0,0,0.35)]"
+                                className="absolute left-0 right-0 top-full z-50 mt-3 overflow-hidden rounded-xl border border-zinc-950/10 bg-white shadow-[0_18px_60px_rgba(0,0,0,0.08)]"
                             >
-                                <div className="flex cursor-text items-center gap-3 border-b border-white/10 px-4 py-3">
+                                <div className="flex cursor-text items-center gap-3 border-b border-zinc-950/10 px-4 py-3">
                                     <Search
                                         size={18}
                                         className="shrink-0 text-zinc-500"
@@ -441,13 +434,13 @@ export function ProjectDetailPage({
                                             setProjectSearchQuery(event.target.value)
                                         }
                                         placeholder="Search projects by title, year, type..."
-                                        className="min-w-0 flex-1 cursor-text bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
+                                        className="min-w-0 flex-1 cursor-text bg-transparent text-sm font-medium text-zinc-950 outline-none placeholder:text-zinc-500"
                                     />
                                     <button
                                         type="button"
                                         onClick={closeProjectSearch}
                                         aria-label="Close search"
-                                        className="hidden h-8 cursor-pointer items-center justify-center rounded-md border border-white/10 bg-white/[0.04] px-2 text-[0.68rem] font-semibold uppercase tracking-wide text-zinc-400 transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-200 sm:inline-flex"
+                                        className="hidden h-8 cursor-pointer items-center justify-center rounded-md border border-zinc-950/10 bg-zinc-950/[0.04] px-2 text-[0.68rem] font-semibold uppercase tracking-wide text-zinc-600 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800 sm:inline-flex"
                                     >
                                         Esc
                                     </button>
@@ -456,7 +449,7 @@ export function ProjectDetailPage({
                                             type="button"
                                             onClick={() => setProjectSearchQuery("")}
                                             aria-label="Clear search"
-                                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-200"
+                                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-950/10 text-zinc-600 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800"
                                         >
                                             <X size={15} />
                                         </button>
@@ -475,7 +468,7 @@ export function ProjectDetailPage({
                                             }
                                             aria-label="Filter projects"
                                             aria-expanded={isProjectFilterOpen}
-                                            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/10 bg-white/[0.035] px-2 py-1 text-sm font-semibold text-white transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                                            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-zinc-950/10 bg-zinc-950/[0.035] px-2 py-1 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950/20 hover:bg-zinc-950/[0.06]"
                                         >
                                             {projectFilter}
                                             <ChevronDown
@@ -498,7 +491,7 @@ export function ProjectDetailPage({
                                                             ? 0
                                                             : 0.14,
                                                     }}
-                                                    className="absolute left-14 top-9 z-20 min-w-44 overflow-hidden rounded-lg border border-white/10 bg-[#101010] p-1 shadow-[0_14px_35px_rgba(0,0,0,0.45)]"
+                                                    className="absolute left-14 top-9 z-20 min-w-44 overflow-hidden rounded-lg border border-zinc-950/10 bg-white p-1 shadow-[0_14px_35px_rgba(0,0,0,0.10)]"
                                                 >
                                                     {projectFilterOptions.map(
                                                         (option) => {
@@ -519,8 +512,8 @@ export function ProjectDetailPage({
                                                                         );
                                                                     }}
                                                                     className={`block w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm transition-colors ${isActive
-                                                                            ? "bg-white/[0.09] text-white"
-                                                                            : "text-zinc-400 hover:bg-white/[0.055] hover:text-white"
+                                                                            ? "bg-zinc-950/[0.09] text-zinc-950"
+                                                                            : "text-zinc-600 hover:bg-zinc-950/[0.055] hover:text-zinc-950"
                                                                         }`}
                                                                 >
                                                                     {option}
@@ -539,9 +532,9 @@ export function ProjectDetailPage({
                                                 <Link
                                                     key={item.slug}
                                                     href={`/projects/${item.slug}`}
-                                                    className="group grid cursor-pointer grid-cols-[5.75rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-transparent p-2 transition-colors hover:border-emerald-400/30 hover:bg-emerald-400/[0.04] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
+                                                    className="group grid cursor-pointer grid-cols-[5.75rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-transparent p-2 transition-colors hover:border-emerald-500/30 hover:bg-emerald-400/[0.04] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
                                                 >
-                                                    <div className="relative h-16 overflow-hidden rounded-md bg-zinc-900 sm:h-[4.75rem]">
+                                                    <div className="relative h-16 overflow-hidden rounded-md bg-zinc-100 sm:h-[4.75rem]">
                                                         <MotionImage
                                                             src={item.image}
                                                             alt={item.title}
@@ -550,15 +543,15 @@ export function ProjectDetailPage({
                                                     </div>
 
                                                     <div className="min-w-0">
-                                                        <h3 className="text-[12px] font-semibold text-white sm:text-sm">
+                                                        <h3 className="text-[12px] font-semibold text-zinc-950 sm:text-sm">
                                                             {item.title}
                                                         </h3>
-                                                        <span className="mt-2 inline-flex rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[0.68rem] font-semibold text-zinc-400">
+                                                        <span className="mt-2 inline-flex rounded-full border border-zinc-950/10 bg-zinc-950/[0.04] px-2 py-0.5 text-[0.68rem] font-semibold text-zinc-600">
                                                             {item.tag}
                                                         </span>
                                                     </div>
 
-                                                    <span className="justify-self-end text-xs font-semibold text-emerald-300">
+                                                    <span className="justify-self-end text-xs font-semibold text-emerald-700">
                                                         {item.year}
                                                     </span>
                                                 </Link>
@@ -580,15 +573,15 @@ export function ProjectDetailPage({
                         <motion.div key={otherProject.slug} variants={itemVariants}>
                             <Link
                                 href={`/projects/${otherProject.slug}`}
-                                className="group block overflow-hidden rounded-lg border border-white/10 bg-zinc-950/60 transition-colors hover:border-emerald-500/35 hover:bg-zinc-900/70"
+                                className="group block overflow-hidden rounded-lg border border-zinc-950/10 bg-white/60 transition-colors hover:border-emerald-500/35 hover:bg-zinc-100/70"
                             >
-                                <div className="relative aspect-[16/9] overflow-hidden bg-zinc-900">
+                                <div className="relative aspect-[16/9] overflow-hidden bg-zinc-100">
                                     <ProjectMedia
                                         project={otherProject}
                                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                         videoClassName="absolute inset-0 h-full w-full object-cover"
                                     />
-                                    <div className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[0.68rem] font-semibold text-zinc-950">
+                                    <div className="absolute left-3 top-3 rounded-full bg-zinc-950 px-2.5 py-1 text-[0.68rem] font-semibold text-white">
                                         {otherProject.tag}
                                     </div>
                                 </div>
@@ -600,18 +593,18 @@ export function ProjectDetailPage({
                                             .map((tech) => (
                                                 <span
                                                     key={tech}
-                                                    className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-[0.68rem] font-semibold text-zinc-400"
+                                                    className="rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-2.5 py-1 text-[0.68rem] font-semibold text-zinc-600"
                                                 >
                                                     {tech}
                                                 </span>
                                             ))}
                                     </div>
 
-                                    <div className="mb-2 text-xs font-semibold text-emerald-300">
+                                    <div className="mb-2 text-xs font-semibold text-emerald-700">
                                         {otherProject.year}
                                     </div>
 
-                                    <h3 className="line-clamp-2 text-base font-semibold tracking-tight text-white">
+                                    <h3 className="line-clamp-2 text-base font-semibold tracking-tight text-zinc-950">
                                         {otherProject.title}
                                     </h3>
 
@@ -625,7 +618,7 @@ export function ProjectDetailPage({
                 </div>
 
                 {visibleOtherProjects.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-white/10 px-4 py-10 text-center text-sm text-zinc-500">
+                    <div className="rounded-lg border border-dashed border-zinc-950/10 px-4 py-10 text-center text-sm text-zinc-500">
                         No matching projects.
                     </div>
                 ) : null}
@@ -635,7 +628,7 @@ export function ProjectDetailPage({
                         <button
                             type="button"
                             onClick={handleLoadMoreProjects}
-                            className="cursor-pointer rounded-full border border-white/10 bg-white/[0.035] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/40 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                            className="cursor-pointer rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                         >
                             Load more
                         </button>

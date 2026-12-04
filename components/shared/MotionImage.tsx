@@ -44,7 +44,7 @@ export function MotionImage({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-                        className={`motion-image-skeleton absolute inset-0 bg-zinc-900 ${skeletonClassName}`}
+                        className={`motion-image-skeleton absolute inset-0 bg-zinc-100 ${skeletonClassName}`}
                     />
                 )}
             </AnimatePresence>

@@ -1,8 +1,16 @@
 "use client";
 
 import HCaptcha from "@hcaptcha/react-hcaptcha";
-import { useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, MessageSquare } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+    ArrowUpRight,
+    Code2,
+    MapPin,
+    MessageSquare,
+    PenTool,
+    Smartphone,
+} from "lucide-react";
+import { SectionHeader } from "./SectionHeader";
 
 const hCaptchaSiteKey = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 const web3FormsAccessKey =
@@ -18,8 +26,38 @@ const validEmailInputPattern = /^[a-z0-9@.-]*$/i;
 
 type ContactFormField = "name" | "email" | "message";
 
+const contactServices = [
+    {
+        icon: PenTool,
+        title: "Product & UX design",
+        copy: "Flows, interfaces and visual systems that feel clear.",
+    },
+    {
+        icon: Code2,
+        title: "Full-stack builds",
+        copy: "Next.js, React and Supabase, from first sketch to launch.",
+    },
+    {
+        icon: Smartphone,
+        title: "Responsive & accessible",
+        copy: "Mobile-first layouts with careful interaction states.",
+    },
+    {
+        icon: MapPin,
+        title: "Barbados / Remote",
+        copy: "Working with people on the island and further afield.",
+    },
+];
+
+// The normal hCaptcha checkbox is about 303px wide; switch to the compact one when the form is narrower.
+const hCaptchaNormalWidth = 304;
+
 export function ContactSection() {
     const hCaptchaRef = useRef<HCaptcha>(null);
+    const hCaptchaWrapperRef = useRef<HTMLDivElement>(null);
+    const [hCaptchaSize, setHCaptchaSize] = useState<"normal" | "compact">(
+        "normal",
+    );
     const [contactFormStatus, setContactFormStatus] = useState<
         | "idle"
         | "submitting"
@@ -31,6 +69,22 @@ export function ContactSection() {
         | "email"
     >("idle");
     const [hCaptchaToken, setHCaptchaToken] = useState("");
+
+    useEffect(() => {
+        const wrapper = hCaptchaWrapperRef.current;
+        if (!wrapper) return;
+
+        const observer = new ResizeObserver(([entry]) => {
+            setHCaptchaSize(
+                entry.contentRect.width < hCaptchaNormalWidth
+                    ? "compact"
+                    : "normal",
+            );
+        });
+        observer.observe(wrapper);
+
+        return () => observer.disconnect();
+    }, []);
     const [contactForm, setContactForm] = useState({
         name: "",
         email: "",
@@ -161,52 +215,58 @@ export function ContactSection() {
     return (
         <section
             id="contact"
-            className="relative z-20 mx-auto w-full max-w-7xl overflow-hidden bg-black px-0 pb-14 pt-4 md:px-8 md:pb-20 lg:px-12"
+            className="relative z-20 mx-auto w-full max-w-7xl overflow-hidden bg-zinc-50 px-0 pb-14 pt-4 md:px-8 md:pb-20 lg:px-12"
         >
-            <div className="mb-8 border-y border-dashed border-white/10 bg-zinc-950 px-5 py-4 md:mb-12 md:px-6">
-                <div className="flex min-w-0 items-center justify-between gap-4">
-                    <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/[0.08] text-xs font-semibold text-emerald-300">
-                            3
-                        </span>
-                        <p className="text-sm font-medium text-white">Contact</p>
-                    </div>
+            <SectionHeader number={3} title="Contact" meta="Let's build" />
 
-                    <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.02em] text-zinc-500">
-                        Let&apos;s build
-                    </span>
-                </div>
-            </div>
-
-            <div className="grid overflow-hidden border-y border-dashed border-white/10 lg:grid-cols-[minmax(0,1fr)_24rem]">
-                <aside className="border-b border-dashed border-white/10 p-5 sm:p-6 lg:border-b-0 lg:border-r lg:p-8">
+            <div className="grid overflow-hidden border-y border-dashed border-zinc-950/10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+                <aside className="border-b border-dashed border-zinc-950/10 p-5 sm:p-6 lg:border-b-0 lg:border-r lg:p-8">
                     <div className="max-w-xl">
-                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
                             Start a project
                         </p>
 
-                        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
                             Have an idea that needs a sharper interface?
                         </h2>
 
-                        <p className="mt-4 text-sm leading-6 text-zinc-400">
+                        <p className="mt-4 text-sm leading-6 text-zinc-600">
                             Send the details and I&apos;ll get your message directly
                             in my inbox.
                         </p>
                     </div>
+
+                    <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+                        {contactServices.map(({ icon: Icon, title, copy }) => (
+                            <li
+                                key={title}
+                                className="rounded-xl border border-zinc-950/10 bg-white p-4"
+                            >
+                                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] text-emerald-700">
+                                    <Icon size={15} />
+                                </span>
+                                <p className="mt-3 text-sm font-semibold text-zinc-950">
+                                    {title}
+                                </p>
+                                <p className="mt-1 text-sm leading-6 text-zinc-500">
+                                    {copy}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
                 </aside>
 
                 <aside className="p-5 sm:p-6 lg:p-8">
                     <form onSubmit={handleContactSubmit} className="grid gap-4">
-                        <div className="flex items-center gap-3 text-sm font-semibold text-white">
+                        <div className="flex items-center gap-3 text-sm font-semibold text-zinc-950">
                             <MessageSquare
                                 size={16}
-                                className="text-emerald-300"
+                                className="text-emerald-700"
                             />
                             Send me a message
                         </div>
 
-                        <label className="grid gap-2 text-sm font-medium text-zinc-300">
+                        <label className="grid gap-2 text-sm font-medium text-zinc-700">
                             Name
                             <input
                                 type="text"
@@ -220,12 +280,12 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="name"
-                                className="h-12 rounded-lg border border-dashed border-white/10 bg-white/[0.015] px-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-emerald-400/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Your name"
                             />
                         </label>
 
-                        <label className="grid gap-2 text-sm font-medium text-zinc-300">
+                        <label className="grid gap-2 text-sm font-medium text-zinc-700">
                             Email
                             <input
                                 type="email"
@@ -239,12 +299,12 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="email"
-                                className="h-12 rounded-lg border border-dashed border-white/10 bg-white/[0.015] px-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-emerald-400/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="you@example.com"
                             />
                         </label>
 
-                        <label className="grid gap-2 text-sm font-medium text-zinc-300">
+                        <label className="grid gap-2 text-sm font-medium text-zinc-700">
                             What are we building?
                             <textarea
                                 name="message"
@@ -257,17 +317,21 @@ export function ContactSection() {
                                 }}
                                 required
                                 rows={6}
-                                className="resize-none rounded-lg border border-dashed border-white/10 bg-white/[0.015] px-4 py-3 text-sm leading-6 text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-emerald-400/40 focus:bg-emerald-400/[0.03]"
+                                className="resize-none rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 py-3 text-sm leading-6 text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Share the idea, timeline, or what feels stuck."
                             />
                         </label>
 
-                        <div className="max-w-full overflow-hidden">
+                        <div
+                            ref={hCaptchaWrapperRef}
+                            className="max-w-full overflow-hidden"
+                        >
                             <HCaptcha
                                 ref={hCaptchaRef}
                                 sitekey={hCaptchaSiteKey}
+                                size={hCaptchaSize}
                                 reCaptchaCompat={false}
-                                theme="dark"
+                                theme="light"
                                 onVerify={(token) => {
                                     setHCaptchaToken(token);
                                     setContactFormStatus("idle");
@@ -285,7 +349,7 @@ export function ContactSection() {
                         <button
                             type="submit"
                             disabled={contactFormStatus === "submitting"}
-                            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:bg-zinc-500 disabled:text-zinc-200"
+                            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-600"
                         >
                             {contactFormStatus === "submitting"
                                 ? "Sending..."
@@ -294,7 +358,7 @@ export function ContactSection() {
                         </button>
 
                         {contactFormStatus === "success" && (
-                            <p className="text-xs font-medium text-emerald-300">
+                            <p className="text-xs font-medium text-emerald-700">
                                 Message sent. I&apos;ll get back to you soon.
                             </p>
                         )}
@@ -306,25 +370,25 @@ export function ContactSection() {
                         )}
 
                         {contactFormStatus === "captcha" && (
-                            <p className="text-xs font-medium text-amber-200">
+                            <p className="text-xs font-medium text-amber-800">
                                 Please complete the captcha before sending.
                             </p>
                         )}
 
                         {contactFormStatus === "blocked" && (
-                            <p className="text-xs font-medium text-amber-200">
+                            <p className="text-xs font-medium text-amber-800">
                                 Links and scripts are not allowed in this form.
                             </p>
                         )}
 
                         {contactFormStatus === "name" && (
-                            <p className="text-xs font-medium text-amber-200">
+                            <p className="text-xs font-medium text-amber-800">
                                 Names can only include letters, spaces, and hyphens.
                             </p>
                         )}
 
                         {contactFormStatus === "email" && (
-                            <p className="text-xs font-medium text-amber-200">
+                            <p className="text-xs font-medium text-amber-800">
                                 Email can only include letters, numbers, @, ., and -.
                             </p>
                         )}

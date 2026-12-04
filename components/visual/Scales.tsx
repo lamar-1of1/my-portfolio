@@ -42,7 +42,7 @@ export const Scales = ({
                     "--scales-angle": getGradientAngle(),
                     "--pattern-scales":
                         color ||
-                        "color-mix(in oklab, var(--color-white) 5%, transparent)",
+                        "color-mix(in oklab, var(--color-black) 7%, transparent)",
                 } as React.CSSProperties
             }
         >

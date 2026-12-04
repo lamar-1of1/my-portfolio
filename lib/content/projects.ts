@@ -24,16 +24,18 @@ export interface ProjectItem {
   solutions: string
   outcome: string
   credits?: ProjectCredit[]
-  liveUrl: string
-  githubUrl: string
+  /** Leave out to hide the "View website" button. */
+  liveUrl?: string
+  /** Hidden projects stay in this file but are not shown anywhere on the site. */
+  hidden?: boolean
 }
 
-export const cardData: ProjectItem[] = [
+const allProjects: ProjectItem[] = [
   {
     id: 1,
     slug: 'st-joseph-unveiling-our-legacy',
     tag: 'Community',
-    projectStatus: 'In Progress',
+    projectStatus: 'Paused',
     year: '2026',
     client: 'District Emergency Organisation (DEO)',
     role: 'Web Coordinator & Coder',
@@ -56,8 +58,6 @@ export const cardData: ProjectItem[] = [
       'For the improvement of performance of the Virtual Map, I used Supabase to create a database of the murals and sites, and then fetched the data from the database to populate the map. This way, we can easily manage the data without having to hard-code it into the codebase.',
     outcome:
       'The project is still in progress, but the majority of the website is live and the map is functional. We continue to receive positive feedback from the community and other stakeholders, and I am excited to continue working on this project.',
-    liveUrl: 'https://st-joseph-legacy-project.vercel.app',
-    githubUrl: 'https://github.com/',
     credits: [
       {
         name: 'Shaquon Hamilton',
@@ -68,6 +68,7 @@ export const cardData: ProjectItem[] = [
   {
     id: 2,
     slug: 'designing-teams-for-modern-growth',
+    hidden: true,
     tag: 'Strategy',
     projectStatus: 'New',
     year: '2025',
@@ -92,7 +93,6 @@ export const cardData: ProjectItem[] = [
     outcome:
       'The final page gives the concept a clearer product shape, improves scanability, and creates a more confident foundation for future service pages.',
     liveUrl: '/projects/designing-teams-for-modern-growth',
-    githubUrl: 'https://github.com/',
   },
   {
     id: 3,
@@ -102,27 +102,26 @@ export const cardData: ProjectItem[] = [
     year: '2026',
     client: 'N/A',
     role: 'Product Design & Coder',
-    industry: 'Food & Drink , Restaurants , Tourism & Travel , Hospitality , Local Business , Community , Small Business , Marketplace / Directory , Caribbean , Barbados',
+    industry: 'Food & Drink, Restaurants, Tourism & Travel, Hospitality, Local Business, Community, Small Business, Marketplace / Directory, Caribbean, Barbados',
     timeline: '5 weeks',
     title: 'Taste Barbados',
     subtitle:
       'Finding your next favourite food spot in Barbados, all in one place.',
     image: '/assets/taste-barbados-poster.jpg',
-    video: '/assets/Recording 2026-08-05 113639.mp4',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Base UI', 'Motion', 'GSAP', 'Mapbox', 'Supabase', 'PostgreSQL', 'Resend', 'OpenAI', 'Vercel', 'Sharp', 'Lucide', 'Heroicons', 'Google Fonts', 'ESLint', 'Claude (Cowork and Claude Code)', 'GitHub', 'Git', 'VS Code', 'Supabase Dashboard', 'Playwright', 'Higgsfield AI'],
+    video: '/assets/taste-barbados-cover.mp4',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Motion', 'GSAP', 'Mapbox', 'Supabase', 'Resend', 'OpenAI', 'Vercel', 'Claude Code'],
     overview:
-      'Taste Barbados is a food discovery site for Barbados founded by Lamar Cox(myself) and Shaquon Hamilton. It brings together restaurants, bakeries, food trucks, rum shops, cafés, caterers and roadside stalls, so locals and visitors can find somewhere good to eat without digging through scattered social media pages. People can browse spots on a map, filter by what they’re craving, save favourites, and ask an AI assistant for recommendations. Business owners can apply to list their spot and manage it themselves.',
+      'Taste Barbados is a food discovery site for Barbados founded by Lamar Cox (myself) and Shaquon Hamilton. It brings together restaurants, bakeries, food trucks, rum shops, cafés, caterers and roadside stalls, so locals and visitors can find somewhere good to eat without digging through scattered social media pages. People can browse spots on a map, filter by what they’re craving, save favourites, and ask an AI assistant for recommendations. Business owners can apply to list their spot and manage it themselves.',
     myRole:
-      'Coder, Full stack developer, Marketing Designer etc. Wholistically, I assisted in the brand and visual identity, product and UX design, information design, responsive layout, and front-end and back-end development. I also assisted with designing the launch marketing, social media launch graphics',
+      'Full-stack developer, product designer and marketing designer. Holistically, I assisted in the brand and visual identity, product and UX design, information design, responsive layout, and front-end and back-end development. I also assisted with designing the launch marketing and social media launch graphics.',
     problems:
       'Food information in Barbados is spread across Instagram and Facebook pages, word of mouth and outdated listings, so many great local spots are hard to find, especially small vendors with no website. The product had to feel warm and local rather than like a generic directory. It had to be simple enough for anyone to use on a phone, and still give business owners a trustworthy way to get listed and keep their details up to date.',
     solutions:
-      'Myself and Shaquon built an Explore experience with a map, search and quick filters. Each food spot opens in a pop-out panel showing its menu, photos, directions and ratings, so people get what they need without leaving the page. Visitors can save spots and get recommendations from an AI chat. For owners, We designed a sign-up and review process and a self-serve admin area, with a free tier and an optional Premium tier. A consistent visual system ties it all together, with a food-doodle pattern, a sky blue and gold palette and the coconut drink logo. It carries across the site, emails and shared link previews.',
+      'Shaquon and I built an Explore experience with a map, search and quick filters. Each food spot opens in a pop-out panel showing its menu, photos, directions and ratings, so people get what they need without leaving the page. Visitors can save spots and get recommendations from an AI chat. For owners, we designed a sign-up and review process and a self-serve admin area, with a free tier and an optional Premium tier. A consistent visual system ties it all together, with a food-doodle pattern, a sky blue and gold palette and the coconut drink logo. It carries across the site, emails and shared link previews.',
     outcome:
       'Taste Barbados gives the island’s food scene one welcoming home, where people can discover local favourites and small businesses can be found. The platform is built and launching publicly, with a launch campaign across social media. Next we’ll grow the number of listed food spots and refine the experience based on how people use it.',
     liveUrl: 'https://tastebarbados.app/',
-    githubUrl: '#',
-     credits: [
+    credits: [
       {
         name: 'Shaquon Hamilton',
         url: 'https://www.shaquonhamilton.com',
@@ -132,6 +131,7 @@ export const cardData: ProjectItem[] = [
   {
     id: 4,
     slug: 'the-future-of-client-relationships',
+    hidden: true,
     tag: 'Brand',
     projectStatus: 'In Progress',
     year: '2024',
@@ -156,11 +156,11 @@ export const cardData: ProjectItem[] = [
     outcome:
       'The final direction gives the project a more persuasive structure and makes it easier for visitors to understand the value of the client relationship offer.',
     liveUrl: '/projects/the-future-of-client-relationships',
-    githubUrl: 'https://github.com/',
   },
   {
     id: 5,
     slug: 'sustainable-consulting-for-lasting-impact',
+    hidden: true,
     tag: 'Sustainability',
     projectStatus: 'In Progress',
     year: '2023',
@@ -185,11 +185,11 @@ export const cardData: ProjectItem[] = [
     outcome:
       'The result gives the sustainability offer a clearer voice and makes the impact story easier to understand across devices.',
     liveUrl: '/projects/sustainable-consulting-for-lasting-impact',
-    githubUrl: 'https://github.com/',
   },
   {
     id: 6,
     slug: 'navigating-change-with-strategic-foresight',
+    hidden: true,
     tag: 'Analytics',
     projectStatus: 'In Progress',
     year: '2023',
@@ -214,9 +214,10 @@ export const cardData: ProjectItem[] = [
     outcome:
       'The final page makes the foresight offer easier to evaluate and gives the project a stronger editorial presence.',
     liveUrl: '/projects/navigating-change-with-strategic-foresight',
-    githubUrl: 'https://github.com/',
   },
 ]
+
+export const cardData: ProjectItem[] = allProjects.filter((project) => !project.hidden)
 
 export function getProjectBySlug(slug: string) {
   return cardData.find((project) => project.slug === slug)

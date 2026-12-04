@@ -1,7 +1,8 @@
 import { easeCurve } from "@/lib/motion";
 
 const desktopScrollOffset = 72;
-const mobileScrollOffset = 20;
+// Clears the 56px mobile top bar.
+const mobileScrollOffset = 68;
 
 const getScrollOffset = () =>
     window.matchMedia("(min-width: 768px)").matches
