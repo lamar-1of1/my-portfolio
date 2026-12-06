@@ -17,7 +17,7 @@ export function FeaturedProjectsSection() {
     return (
         <section
             id="featured-projects"
-            className="relative z-20 mx-auto max-w-7xl bg-zinc-50 px-0 py-14 md:px-8 md:py-20 lg:px-12"
+            className="relative z-20 page-container bg-zinc-50 py-14 md:py-20"
         >
             <SectionHeader number={2} title="Projects" meta="Case studies" />
 

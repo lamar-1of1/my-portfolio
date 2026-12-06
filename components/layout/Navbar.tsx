@@ -319,7 +319,8 @@ export default function Navbar() {
         <>
             {/* Desktop Navbar */}
             <div className="fixed left-5 right-5 top-0 z-[100] hidden border-b border-dashed border-zinc-950/10 bg-zinc-50 md:block">
-                <nav className="mx-auto flex h-16 w-full max-w-7xl items-stretch px-3 lg:px-6 xl:px-8">
+                <div className="px-3">
+                <nav className="page-container flex h-16 items-stretch">
                     {/* Brand */}
                     <div className="flex items-center justify-center border-r border-dashed border-zinc-950/10 pr-3 lg:pr-5 xl:pr-8">
                         <Link
@@ -387,6 +388,7 @@ export default function Navbar() {
                     </div>
 
                 </nav>
+                </div>
             </div>
 
             {/* Mobile Top Bar */}

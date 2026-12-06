@@ -5,6 +5,15 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/*
+ * Shared page frame. Sits inside <main>'s px-8 gutter, so every page, the
+ * navbar and the footer put their content edge in the same place. Content
+ * (text, cards, dividers) sits flush on this edge; don't add extra insets.
+ */
+@utility page-container {
+    @apply mx-auto w-full max-w-7xl md:px-8 lg:px-12;
+}
+
 html {
     scrollbar-color: rgba(161, 161, 170, 0.8) rgba(244, 244, 245, 0.9);
     scrollbar-width: thin;

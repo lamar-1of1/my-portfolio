@@ -188,7 +188,7 @@ export function ProjectDetailPage({
             variants={staggerVariants}
             initial="hidden"
             animate="visible"
-            className="mx-auto w-full max-w-6xl px-0 pb-20 pt-24 text-zinc-950 md:px-8 md:pt-28 lg:px-12"
+            className="page-container pb-20 pt-24 text-zinc-950 md:pt-28"
         >
             <motion.div variants={itemVariants}>
                 <Link
@@ -406,7 +406,7 @@ export function ProjectDetailPage({
                             >
                                 <Search size={16} />
                                 <span>Search projects</span>
-                                <span className="ml-1 rounded-md border border-zinc-950/10 bg-zinc-950/[0.04] px-1.5 py-0.5 text-[0.68rem] text-zinc-500">
+                                <span className="ml-1 rounded-full border border-zinc-950/10 bg-zinc-950/[0.04] px-2 py-0.5 text-[0.68rem] text-zinc-500">
                                     Ctrl K
                                 </span>
                             </button>
@@ -440,7 +440,7 @@ export function ProjectDetailPage({
                                         type="button"
                                         onClick={closeProjectSearch}
                                         aria-label="Close search"
-                                        className="hidden h-8 cursor-pointer items-center justify-center rounded-md border border-zinc-950/10 bg-zinc-950/[0.04] px-2 text-[0.68rem] font-semibold uppercase tracking-wide text-zinc-600 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800 sm:inline-flex"
+                                        className="hidden h-8 cursor-pointer items-center justify-center rounded-full border border-zinc-950/10 bg-zinc-950/[0.04] px-3 text-[0.68rem] font-semibold uppercase tracking-wide text-zinc-600 transition-colors hover:border-emerald-500/40 hover:bg-emerald-400/10 hover:text-emerald-800 sm:inline-flex"
                                     >
                                         Esc
                                     </button>
@@ -468,7 +468,7 @@ export function ProjectDetailPage({
                                             }
                                             aria-label="Filter projects"
                                             aria-expanded={isProjectFilterOpen}
-                                            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-zinc-950/10 bg-zinc-950/[0.035] px-2 py-1 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950/20 hover:bg-zinc-950/[0.06]"
+                                            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-zinc-950/10 bg-zinc-950/[0.035] px-3 py-1 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950/20 hover:bg-zinc-950/[0.06]"
                                         >
                                             {projectFilter}
                                             <ChevronDown

@@ -21,7 +21,7 @@ export function PageLoadingShell() {
             variants={shouldReduceMotion ? reducedContentStagger : contentStagger}
             initial="hidden"
             animate="visible"
-            className="mx-auto w-full max-w-6xl px-5 pb-20 pt-28 text-zinc-950 md:px-8 lg:px-12"
+            className="page-container pb-20 pt-28 text-zinc-950"
         >
             <motion.div
                 variants={itemVariant}

@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
+        creator: "@mxtro1OF1",
         title: "Lamar | Portfolio",
         description:
             "Developer and designer crafting focused digital experiences.",

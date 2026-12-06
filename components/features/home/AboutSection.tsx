@@ -10,20 +10,19 @@ const experience = [...aboutJourney].reverse();
 const quickFacts = [
     { label: "Location", value: "Barbados / Remote" },
     { label: "Focus", value: "Product design & full-stack" },
-    { label: "Status", value: "Open to new projects" },
 ];
 
 export function AboutSection() {
     return (
         <section
             id="about"
-            className="relative z-20 mx-auto w-full max-w-7xl bg-zinc-50 px-0 py-14 md:px-8 md:py-20 lg:px-12"
+            className="relative z-20 page-container bg-zinc-50 py-14 md:py-20"
         >
             <SectionHeader number={1} title="About" meta="Who am I?" />
 
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
                 {/* Bio */}
-                <div className="min-w-0 px-5 md:px-6 lg:pr-0">
+                <div className="min-w-0">
                     <h2 className="max-w-xl text-3xl font-semibold leading-[1.15] tracking-tight text-zinc-950 md:text-4xl">
                         Designing and building calm, useful products{" "}
                         <span className="whitespace-nowrap text-emerald-600">from Barbados.</span>
@@ -144,7 +143,7 @@ export function AboutSection() {
 
             {/* Toolkit */}
             <div className="mt-12 md:mt-14">
-                <div className="mb-4 flex items-baseline justify-between gap-4 px-5 md:px-6">
+                <div className="mb-4 flex items-baseline justify-between gap-4">
                     <h3 className="text-sm font-semibold text-zinc-950">Toolkit</h3>
                     <span className="text-xs font-medium text-zinc-500">
                         What I use day to day
@@ -161,7 +160,7 @@ export function AboutSection() {
                             <li
                                 key={`${label}-${index}`}
                                 aria-hidden={index >= aboutToolkit.length}
-                                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-md border border-zinc-950/10 bg-white px-3.5 text-xs font-bold text-zinc-700"
+                                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-zinc-950/10 bg-white px-4 text-xs font-bold text-zinc-700"
                             >
                                 <Icon size={15} className="text-emerald-700" />
                                 {label}

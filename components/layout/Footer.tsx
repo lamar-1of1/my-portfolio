@@ -18,7 +18,7 @@ import { ArrowUp } from "lucide-react"
 
 const socialLinks = [
     { label: "Instagram", href: "https://www.instagram.com/lamar.1of1/", icon: InstagramIcon },
-    { label: "Twitter", href: "#", icon: NewTwitterIcon },
+    { label: "X (Twitter)", href: "https://x.com/mxtro1OF1", icon: NewTwitterIcon },
     // { label: "LinkedIn", href: "#", icon: Linkedin02Icon },
 ]
 
@@ -102,10 +102,10 @@ export default function Footer() {
     return (
         <footer
             ref={footerRef}
-            className="relative w-full overflow-hidden border-t border-dashed border-zinc-950/10 bg-white px-8 pt-16 text-zinc-950 md:px-12 md:pt-32"
+            className="relative w-full overflow-hidden border-t border-dashed border-zinc-950/10 bg-white px-8 pt-16 text-zinc-950 md:pt-32"
         >
             {/* Core Header Elements */}
-            <div className="relative z-10 mx-auto max-w-7xl">
+            <div className="page-container relative z-10">
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3.5 py-2 text-sm font-medium text-emerald-700">
                     What&apos;s next?
                 </div>
@@ -144,7 +144,7 @@ export default function Footer() {
             </div>
 
             {/* Bottom Global Metadata Area */}
-            <div className="relative z-10 mx-auto max-w-7xl pb-22 pt-4 sm:pb-12">
+            <div className="page-container relative z-10 pb-22 pt-4 sm:pb-12">
                 <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between border-b border-zinc-950/5 pb-8">
 
                     {/* Live Status Indicators */}

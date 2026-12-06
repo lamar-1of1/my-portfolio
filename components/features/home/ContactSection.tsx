@@ -215,7 +215,7 @@ export function ContactSection() {
     return (
         <section
             id="contact"
-            className="relative z-20 mx-auto w-full max-w-7xl overflow-hidden bg-zinc-50 px-0 pb-14 pt-4 md:px-8 md:pb-20 lg:px-12"
+            className="relative z-20 page-container overflow-hidden bg-zinc-50 pb-14 pt-4 md:pb-20"
         >
             <SectionHeader number={3} title="Contact" meta="Let's build" />
 
@@ -280,7 +280,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="name"
-                                className="h-12 rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-full border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Your name"
                             />
                         </label>
@@ -299,7 +299,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="email"
-                                className="h-12 rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-full border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="you@example.com"
                             />
                         </label>
@@ -317,7 +317,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 rows={6}
-                                className="resize-none rounded-lg border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-4 py-3 text-sm leading-6 text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="resize-none rounded-3xl border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 py-3.5 text-sm leading-6 text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Share the idea, timeline, or what feels stuck."
                             />
                         </label>
@@ -349,7 +349,7 @@ export function ContactSection() {
                         <button
                             type="submit"
                             disabled={contactFormStatus === "submitting"}
-                            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-600"
+                            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-600"
                         >
                             {contactFormStatus === "submitting"
                                 ? "Sending..."

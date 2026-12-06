@@ -45,9 +45,9 @@ export function HeroSection() {
             className="relative z-[45] -mx-8 -mt-24 overflow-hidden bg-zinc-50 md:-mt-28"
         >
 
-            {/* Same insets as the sections below: page gutter (px-8), then the section's own padding. */}
+            {/* Same insets as the sections below: page gutter (px-8), then the shared page frame. */}
             <div className="relative z-10 px-8">
-                <div className="mx-auto w-full max-w-7xl px-5 pb-14 pt-32 md:px-8 md:pb-20 md:pt-44 lg:px-12">
+                <div className="page-container pb-14 pt-32 md:pb-20 md:pt-44">
                     <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
                         <div className="min-w-0">
                             <span className="inline-flex items-center gap-2.5 text-xs font-medium text-zinc-700">
