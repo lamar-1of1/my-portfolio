@@ -1,0 +1,79 @@
+/* The ribbon swells open, the two logos glide in to it from either side, and the cross between them comes last. */
+.wave {
+    position: absolute;
+    inset: 0;
+    scale: 1 calc(1 - var(--drift, 0) * 0.55);
+    transition: scale 1500ms var(--ease-water) var(--wait, 0ms);
+}
+
+.cross {
+    opacity: calc(1 - var(--away, 0));
+    scale: calc(1 - var(--drift, 0) * 0.7);
+    rotate: calc(var(--drift, 0) * -90deg);
+    transition:
+        opacity 400ms ease-out 650ms,
+        scale 800ms var(--ease-water) 650ms,
+        rotate 800ms var(--ease-water) 650ms;
+}
+
+/* A glossy white tile: a shine across the top half, a bright rim, and the wave's colours caught in its lower edge. */
+.tile {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    translate: calc(-50% + var(--drift, 0) * var(--from, -2.5rem)) -50%;
+    opacity: calc(1 - var(--away, 0));
+    scale: calc(1 - var(--drift, 0) * 0.15);
+    transition:
+        opacity 500ms ease-out 250ms,
+        translate 1100ms var(--ease-water) 250ms,
+        scale 1100ms var(--ease-water) 250ms;
+    background: linear-gradient(180deg, #fff 0%, #faf9fd 46%, #eeebf8 54%, #fbfaff 100%);
+    box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 0.95),
+        inset 0 2px 3px #fff,
+        inset 9px -10px 16px -10px rgb(240 98 140 / 0.42),
+        inset -9px -10px 16px -10px rgb(74 127 232 / 0.5),
+        0 1px 2px rgb(50 20 80 / 0.28),
+        0 14px 26px -10px rgb(50 20 80 / 0.55);
+}
+
+@media (width >= 48rem) {
+    .tile {
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 2rem;
+    }
+}
+
+/* The one on the right comes from the right. */
+.tile ~ .tile {
+    --from: 2.5rem;
+}
+
+/* The shine, curved along its lower edge. The logo is in front of it. */
+.tile::before {
+    content: "";
+    position: absolute;
+    inset: 3px 4px 50%;
+    border-radius: 1.8rem 1.8rem 50% 50% / 1.8rem 1.8rem 38% 38%;
+    background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.35));
+}
+
+.tile > * {
+    position: relative;
+    filter: drop-shadow(0 1px 1px rgb(50 20 80 / 0.22));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave,
+    .cross,
+    .tile {
+        transition: opacity 400ms ease-out;
+    }
+}

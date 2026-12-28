@@ -1,0 +1,74 @@
+/* Low in the middle, with a small rise on the left and a bigger one on the right. */
+.mist {
+    --tall: 14rem;
+    /* Each picture is 2400 by 360, and its two ends meet. */
+    --wide: calc(var(--tall) * 20 / 3);
+
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--tall);
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image:
+        radial-gradient(max(26%, 9rem) 100% at 80% 100%, #000 35%, rgb(0 0 0 / 0.5) 68%, transparent),
+        radial-gradient(max(14%, 5rem) 100% at 4% 100%, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.4) 68%, transparent),
+        linear-gradient(transparent 12%, rgb(0 0 0 / 0.16) 29%, rgb(0 0 0 / 0.5) 46%, rgb(0 0 0 / 0.84) 63%, #000 80%);
+    mask-image:
+        radial-gradient(max(26%, 9rem) 100% at 80% 100%, #000 35%, rgb(0 0 0 / 0.5) 68%, transparent),
+        radial-gradient(max(14%, 5rem) 100% at 4% 100%, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.4) 68%, transparent),
+        linear-gradient(transparent 12%, rgb(0 0 0 / 0.16) 29%, rgb(0 0 0 / 0.5) 46%, rgb(0 0 0 / 0.84) 63%, #000 80%);
+    animation: gather 1.8s ease-in-out 0.8s backwards;
+}
+
+@media (width >= 48rem) and (height >= 36rem) {
+    .mist {
+        --tall: 18rem;
+    }
+}
+
+/* Each is one picture wider than the screen, and slides along by exactly that much before starting over. */
+.mist > * {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% + var(--wide));
+    background-repeat: repeat-x;
+    background-size: var(--wide) 100%;
+    animation: drift linear infinite;
+    will-change: transform;
+}
+
+.mist > .back {
+    background-image: url("/assets/mist/back.webp");
+    animation-duration: 240s;
+}
+
+.mist > .middle {
+    background-image: url("/assets/mist/middle.webp");
+    animation-duration: 160s;
+    animation-delay: -73s; /* so the layers do not start in step */
+}
+
+.mist > .front {
+    background-image: url("/assets/mist/front.webp");
+    animation-duration: 105s;
+    animation-delay: -83s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(calc(var(--wide) * -1), 0, 0);
+    }
+}
+
+@keyframes gather {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mist,
+    .mist > * {
+        animation: none;
+    }
+}

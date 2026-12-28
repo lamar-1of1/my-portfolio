@@ -1,11 +1,12 @@
 import { easeCurve } from "@/lib/motion";
+import { holdWheel } from "@/lib/wheel";
 
-const desktopScrollOffset = 72;
-// Clears the 56px mobile top bar.
-const mobileScrollOffset = 68;
+// Where a section's label lands: just below the menu and its blur.
+const desktopScrollOffset = 120;
+const mobileScrollOffset = 80;
 
 const getScrollOffset = () =>
-    window.matchMedia("(min-width: 768px)").matches
+    window.matchMedia("(width >= 48rem) and (height >= 36rem)").matches
         ? desktopScrollOffset
         : mobileScrollOffset;
 
@@ -38,32 +39,48 @@ export function getScrollTopForHash(hash: string) {
         return 0;
     }
 
+    // Sections start with different padding, so line up on the label instead.
+    const label = target.querySelector("[data-section-label]") ?? target;
+
     return Math.max(
         0,
-        target.getBoundingClientRect().top + window.scrollY - getScrollOffset(),
+        label.getBoundingClientRect().top + window.scrollY - getScrollOffset(),
     );
 }
 
-export function animateScrollTo(top: number) {
+interface ScrollOptions {
+    /** In milliseconds. Left out, it depends on the distance. */
+    duration?: number;
+    /** Starts slowly as well as ending slowly. */
+    isGentle?: boolean;
+    onDone?: () => void;
+}
+
+export function animateScrollTo(top: number, { duration: wanted, isGentle = false, onDone }: ScrollOptions = {}) {
     if (prefersReducedMotion()) {
         window.scrollTo({ top, behavior: "auto" });
+        onDone?.();
         return;
     }
 
     const startTop = window.scrollY;
     const distance = top - startTop;
 
-    if (Math.abs(distance) < 2) return;
+    if (Math.abs(distance) < 2) {
+        onDone?.();
+        return;
+    }
 
-    const duration = Math.min(1100, Math.max(420, Math.abs(distance) * 0.55));
+    const duration = wanted ?? Math.min(1100, Math.max(420, Math.abs(distance) * 0.55));
     const startTime = performance.now();
+    const letGo = holdWheel();
 
     const step = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const easedProgress = cubicBezierY(
-            easeCurve[1],
-            easeCurve[3],
+            isGentle ? 0 : easeCurve[1],
+            isGentle ? 1 : easeCurve[3],
             progress,
         );
 
@@ -71,6 +88,9 @@ export function animateScrollTo(top: number) {
 
         if (progress < 1) {
             window.requestAnimationFrame(step);
+        } else {
+            letGo();
+            onDone?.();
         }
     };
 

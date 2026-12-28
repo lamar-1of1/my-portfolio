@@ -1,0 +1,80 @@
+/*
+ * Each card stops near the top of the screen, a little lower than the one before it, and the next slides up over it.
+ * The space below each is what keeps them that far apart as the finished stack scrolls away together.
+ */
+.stack {
+    --step: 3.75rem;
+    --gap: 1.25rem;
+
+    /* The cards are over one another, but all under the phone's bar. */
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    margin: 1.75rem -0.75rem 0;
+}
+
+.place {
+    --ratio: 9 / 10;
+
+    position: sticky;
+    top: calc(4.25rem + var(--at) * var(--step));
+    margin-top: calc(var(--gap) - (var(--last) - var(--at) + 1) * var(--step));
+    margin-bottom: calc((var(--last) - var(--at)) * var(--step));
+    border-radius: calc(var(--radius-panel) * 1.15);
+    box-shadow:
+        0 -6px 18px -8px rgb(18 50 90 / 0.3),
+        0 18px 30px -18px rgb(18 50 90 / 0.5);
+}
+
+.place:first-child {
+    margin-top: 0;
+}
+
+@media (width >= 48rem) {
+    .stack {
+        --step: 5rem;
+
+        margin-inline: 0;
+    }
+
+    .place {
+        top: calc(1.5rem + var(--at) * var(--step));
+    }
+}
+
+/* A column wide enough for the wide cards. */
+@media (width >= 64rem) {
+    .place {
+        --ratio: 3 / 2;
+    }
+}
+
+/* No room to stack them in: they simply follow one another. */
+@media (height < 40rem), (width >= 64rem) and (height < 43rem) {
+    .place {
+        position: relative;
+        top: 0;
+        margin-block: 0 var(--gap);
+    }
+}
+
+/* A phone on its side: all three next to each other, short enough to see whole. */
+@media (width >= 40rem) and (height < 36rem) {
+    .stack {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.875rem;
+        margin-inline: 0;
+    }
+
+    .place {
+        --ratio: 9 / 10;
+
+        margin-block: 0;
+    }
+
+    /* The cards are too narrow for more than their names over the picture. */
+    .place p {
+        display: none;
+    }
+}

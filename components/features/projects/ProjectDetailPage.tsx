@@ -61,7 +61,7 @@ function DetailRow({
         <motion.section
             id={id}
             variants={variants}
-            className="grid scroll-mt-28 gap-5 border-t border-dashed border-zinc-950/10 py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10"
+            className="grid scroll-mt-28 gap-5 border-t border-zinc-950/10 py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10"
         >
             <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
                 {title}
@@ -390,7 +390,7 @@ export function ProjectDetailPage({
 
             <motion.section
                 variants={itemVariants}
-                className="relative border-t border-dashed border-zinc-950/10 pt-9"
+                className="relative border-t border-zinc-950/10 pt-9"
             >
                 <div className="relative z-50 mb-5">
                     <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
@@ -618,7 +618,7 @@ export function ProjectDetailPage({
                 </div>
 
                 {visibleOtherProjects.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-zinc-950/10 px-4 py-10 text-center text-sm text-zinc-500">
+                    <div className="rounded-lg border border-zinc-950/10 px-4 py-10 text-center text-sm text-zinc-500">
                         No matching projects.
                     </div>
                 ) : null}

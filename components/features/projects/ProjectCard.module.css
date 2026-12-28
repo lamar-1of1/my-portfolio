@@ -1,0 +1,223 @@
+/* A cover from edge to edge. Its top is left calm for the words, and it darkens at the foot for the buttons. */
+.card {
+    --round: calc(var(--radius-panel) * 1.15);
+    --inset: 1.125rem;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    aspect-ratio: var(--ratio, 4 / 5);
+    overflow: clip;
+    border-radius: var(--round);
+    background: var(--deep, var(--color-deep));
+    color: var(--words, #fff);
+    container: card / inline-size;
+    transition: scale 250ms var(--ease-water);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* --main is the "Read more" button. --left and --right are what the glossy tile catches. */
+.parish {
+    --deep: #0a4a55;
+    --main: #15788c;
+    --left: #1fa3c4;
+    --right: #4fc06a;
+}
+
+.taste {
+    --deep: #4a1e0e;
+    --main: #b8431c;
+    --words: #451a0b;
+    --left: #ffb52e;
+    --right: #ff7a4d;
+}
+
+.studio {
+    --deep: #2b1a78;
+    --main: #5b45e0;
+    --left: #5a4bff;
+    --right: #ff5fa8;
+}
+
+/* A bright rim, over the cover. */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 1.5px 1px rgb(255 255 255 / 0.45),
+        inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    pointer-events: none;
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: scale 900ms var(--ease-water);
+}
+
+.card[data-buttons] .cover::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 10rem;
+    background: linear-gradient(to top, color-mix(in srgb, var(--deep) 94%, transparent) 45%, transparent);
+}
+
+.words {
+    z-index: 2;
+    padding: var(--inset) var(--inset) 0;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.tile {
+    --tile: 2.5rem;
+
+    display: grid;
+    flex: none;
+    place-items: center;
+}
+
+.tile img {
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+}
+
+.name {
+    min-width: 0;
+    font-size: clamp(1.1875rem, 6.2cqw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+/* Written to fit on two lines (lib/content/stories.ts), and never on more. */
+.line {
+    display: -webkit-box;
+    max-width: 19rem;
+    margin-top: 0.75rem;
+    overflow: hidden;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+/* Pressing anywhere on the card is pressing this. */
+.whole::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--round);
+}
+
+.whole:focus-visible {
+    outline: none;
+}
+
+.whole:focus-visible::after {
+    outline: 3px solid var(--words, #fff);
+    outline-offset: -7px;
+}
+
+.buttons {
+    z-index: 3;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    padding: 0 var(--inset) var(--inset);
+}
+
+.visit,
+.more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-button);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Over the rest of the card, which belongs to the other button. */
+.visit {
+    position: relative;
+    z-index: 1;
+    background: #fffdf6;
+    color: var(--deep);
+}
+
+.visit:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.more {
+    background: var(--main, var(--color-pond));
+    color: #fff;
+}
+
+.card:active {
+    scale: 0.985;
+}
+
+@media (hover: hover) {
+    .card:hover .cover img {
+        scale: 1.025;
+    }
+}
+
+@container card (width >= 34rem) {
+    .words {
+        padding: 1.75rem 2rem 0;
+    }
+
+    .top {
+        gap: 0.875rem;
+    }
+
+    .tile {
+        --tile: 3rem;
+    }
+
+    .name {
+        font-size: 1.75rem;
+    }
+
+    .line {
+        max-width: 21rem;
+        font-size: 1.125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .cover img {
+        transition: none;
+    }
+}

@@ -1,0 +1,33 @@
+/*
+ * The list shows once, when the site opens, from the top down. Nothing in it moves or fades:
+ * a sheet of paper with a soft edge draws back off it in one motion. Moving each row made the
+ * letters shake, because text snaps to whole pixels.
+ */
+.unveil {
+    position: relative;
+}
+
+.unveil::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -1rem;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--color-paper) 30%);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: unveil 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.15s backwards;
+    will-change: transform;
+}
+
+@keyframes unveil {
+    from {
+        transform: scaleY(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unveil::after {
+        content: none;
+    }
+}

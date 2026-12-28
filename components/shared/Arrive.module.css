@@ -1,0 +1,56 @@
+/*
+ * How everything comes in as the page is scrolled: it fades in while it rises a little, and settles like
+ * something set down on water. --away goes from 1 to 0 on the way, and anything inside can follow it with
+ * a motion of its own. --drift is the same for whatever moves, and stays at 0 for people who asked for less motion.
+ */
+.arrive {
+    --away: 0;
+    --drift: var(--away);
+
+    opacity: calc(1 - var(--away));
+    translate: 0 calc(var(--drift) * var(--rise, 1.25rem));
+    transition:
+        opacity 700ms ease-out var(--wait, 0ms),
+        translate 900ms var(--ease-water) var(--wait, 0ms);
+}
+
+/* Only hidden where a script can bring it back, and never on paper. */
+@media screen and (scripting: enabled) {
+    .arrive:not([data-here]) {
+        --away: 1;
+    }
+
+    /* Should the script never get here, everything shows itself. */
+    .arrive:not([data-here], [data-waiting]) {
+        animation: show-anyway 1ms linear 6s forwards;
+    }
+}
+
+@keyframes show-anyway {
+    to {
+        --away: 0;
+    }
+}
+
+/* On the first screen: starts with the page and waits for no script. The page's own fade is around it already. */
+.first {
+    animation: rise 1000ms var(--ease-water) 160ms backwards;
+}
+
+@keyframes rise {
+    from {
+        translate: 0 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arrive {
+        --drift: 0;
+
+        transition: opacity 400ms ease-out;
+    }
+
+    .first {
+        animation: none;
+    }
+}

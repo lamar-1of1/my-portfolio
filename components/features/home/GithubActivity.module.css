@@ -1,0 +1,77 @@
+/* 27 weeks across: half a year on a phone. Every square is as big as that leaves room for. */
+.year {
+    --gap: 3px;
+    --size: calc((100cqw - 26 * var(--gap)) / 27);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.half {
+    display: flex;
+    gap: var(--gap);
+}
+
+.week {
+    display: grid;
+    align-content: start;
+    gap: var(--gap);
+    width: var(--size);
+    flex: none;
+    /* The weeks fill in from the left, as if a wave ran along them. */
+    opacity: calc(1 - var(--away, 0));
+    translate: 0 calc(var(--drift, 0) * 0.5rem);
+    transition:
+        opacity 500ms ease-out calc(var(--nth) * 14ms),
+        translate 800ms var(--ease-water) calc(var(--nth) * 14ms);
+}
+
+/* Wider than its week, without moving it. */
+.month {
+    width: 0;
+    height: 1.25rem;
+    color: #66727e;
+    font-size: 0.75rem;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.day {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 34%;
+    background: #e9ebe6;
+}
+
+.day[data-level="1"] {
+    background: #a5d9ee;
+}
+
+.day[data-level="2"] {
+    background: #5fb2dd;
+}
+
+.day[data-level="3"] {
+    background: var(--color-pond);
+}
+
+.day[data-level="4"] {
+    background: #164a8a;
+}
+
+/* The whole year in one row. */
+@container (width >= 32rem) {
+    .year {
+        --size: calc((100cqw - 52 * var(--gap)) / 53);
+
+        flex-direction: row;
+        gap: var(--gap);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .week {
+        transition: none;
+    }
+}

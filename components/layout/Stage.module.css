@@ -1,0 +1,56 @@
+/*
+ * The words fade in one after another, behind the wave crossing the pond, and out together on the way to the
+ * next page. An icon that flew here from the last page is simply there, and everything else comes in around it.
+ */
+.stage {
+    transition: opacity 300ms ease-out;
+}
+
+.stage[data-leaving] {
+    opacity: 0;
+}
+
+.stage > * {
+    animation: appear 800ms ease-in-out backwards;
+}
+
+.stage > .title {
+    animation: none;
+}
+
+.title > * {
+    animation: appear 700ms ease-in-out backwards;
+}
+
+.title > [data-landed] {
+    animation: none;
+}
+
+.stage > :nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.stage > :nth-child(3) {
+    animation-delay: 160ms;
+}
+
+.stage > :nth-child(n + 4) {
+    animation-delay: 240ms;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage {
+        transition: none;
+    }
+
+    .stage > *,
+    .title > * {
+        animation: none;
+    }
+}

@@ -1,0 +1,544 @@
+/* The phone's bar and menu. The timings and shapes follow Wuna's phone menu. */
+.bar,
+.menu {
+    --bar: 3.5rem;
+    --side: 1.25rem;
+}
+
+/* Across the top of the screen: white on the pond, then blue over a blur of the page. */
+.bar {
+    --shade: drop-shadow(0 1px 3px rgb(18 62 110 / 0.55));
+
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--bar);
+    padding-inline: var(--side);
+    color: var(--color-foam);
+    transition: color 300ms ease;
+    /* Only the logo and the lines take touches. The rest is for the page and the pond. */
+    pointer-events: none;
+}
+
+.bar svg {
+    filter: var(--shade);
+    transition: filter 300ms ease;
+}
+
+.bar[data-past] {
+    --shade: drop-shadow(0 0 0 transparent);
+
+    color: var(--color-pond);
+}
+
+/* In the menu there is always water behind it. */
+.menu[data-expanded] .bar {
+    --shade: drop-shadow(0 1px 3px rgb(18 62 110 / 0.55));
+
+    color: var(--color-foam);
+}
+
+/* Until the pond has come in, that is only paper. */
+:global(#pond:is([data-state="loading"], [data-state="opening"])) ~ * .menu[data-expanded] .bar {
+    --shade: drop-shadow(0 0 0 transparent);
+
+    color: var(--color-pond);
+}
+
+/*
+ * The logo and the lines come once the pond is full. Scrolling past it, or reaching them with the
+ * keyboard, brings them sooner, so nobody is ever left without a way around.
+ */
+.onPond > :is(.home, .toggle) {
+    transition:
+        opacity 900ms ease,
+        scale 260ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+:global(#pond:is([data-state="loading"], [data-state="opening"])) ~ * .onPond:not([data-past], :focus-within) > :is(.home, .toggle) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*
+ * Wuna's blur. Each layer reaches a little lower than the next with a lighter blur, and they thin out
+ * just below the bar. They fade on their own: fading their parent would cut the blur off part way.
+ */
+.haze {
+    position: absolute;
+    inset: 0 0 -20px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.haze > * {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 12px), transparent);
+}
+
+.haze > :nth-child(1) {
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
+}
+
+.haze > :nth-child(2) {
+    bottom: 12px;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.haze > :nth-child(3) {
+    bottom: 24px;
+    -webkit-backdrop-filter: blur(3.5px);
+    backdrop-filter: blur(3.5px);
+}
+
+.haze > :nth-child(4) {
+    bottom: 36px;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* The page's own colour, solid at the very top and soon only a light tint. */
+.haze > :nth-child(5) {
+    background: linear-gradient(
+        rgb(249 247 240),
+        rgb(249 247 240 / 0.82) 7px,
+        rgb(249 247 240 / 0.62) 16px,
+        rgb(249 247 240 / 0.46) 26px,
+        rgb(249 247 240 / 0.34) 36px,
+        rgb(249 247 240 / 0.18) 50px,
+        rgb(249 247 240 / 0)
+    );
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.haze > * {
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.bar[data-past] .haze > * {
+    opacity: 1;
+}
+
+/* The menu's rows stop below the water, so nothing ever passes behind its bar. */
+.menu[data-expanded] .haze > * {
+    opacity: 0;
+}
+
+/* The name of the page, between the logo and the lines. */
+.name {
+    position: absolute;
+    left: 50%;
+    max-width: calc(100% - 9rem);
+    overflow: hidden;
+    color: var(--color-pond);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition:
+        opacity 220ms ease,
+        transform 320ms var(--ease-water);
+}
+
+.name[data-shown] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.menu .name {
+    transition: opacity 160ms ease 350ms;
+}
+
+.menu[data-expanded] .name {
+    opacity: 0;
+    transition: opacity 90ms ease;
+}
+
+/* While the menu is open its own bar is here instead. */
+.away {
+    visibility: hidden;
+}
+
+/* Bigger screens have the list beside the page instead: "beside" in app/globals.css. */
+@media (width >= 48rem) and (height >= 36rem) {
+    .bar {
+        display: none;
+    }
+}
+
+/* Both drawings have a little empty room inside their edges. These margins take it back out, so the
+   leaf and the lines sit exactly as far from their own side of the screen. */
+.home {
+    margin-left: -1px;
+    border-radius: var(--radius-field);
+    pointer-events: auto;
+}
+
+.toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -12px;
+    border-radius: var(--radius-field);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: scale 260ms cubic-bezier(0.34, 1.4, 0.5, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.toggle:active {
+    scale: 0.9;
+}
+
+html:has(.menu[open]) {
+    overflow: hidden;
+}
+
+.menu {
+    --ease: cubic-bezier(0.24, 0.76, 0.25, 1);
+    /* On short screens only the lower part of the pond shows, to leave room for the list. */
+    --water: min(var(--pond-height), 34dvh);
+
+    /* MobileNav.tsx reads this before the menu opens. */
+    padding: var(--water) 0 0;
+}
+
+.menu[open] {
+    position: fixed;
+    inset: 0;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-ink);
+    background: transparent;
+}
+
+.menu::backdrop {
+    background: transparent;
+}
+
+/* A sheet of the page's paper that comes down over it. */
+.panel {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-paper);
+    transform: translateY(-101%);
+    transition: transform 420ms cubic-bezier(0.45, 0, 0.3, 1) 90ms;
+}
+
+.menu[data-expanded] .panel {
+    transform: none;
+    transition: transform 460ms var(--ease);
+}
+
+/*
+ * The pond in the header, moving and in the same light. It is there from the first moment, in the very same
+ * place as the page's own, so at the top of a page it seems to stay while the paper comes down behind it. A
+ * little further down it slides to the top from where it was. Once the page's own is out of sight it fades in.
+ */
+.wave {
+    position: fixed;
+    inset: calc(var(--water) - var(--pond-height)) 0 auto;
+    z-index: -1;
+    height: var(--pond-height);
+    overflow: hidden;
+    transform: translateY(var(--from, 0));
+    /* Back the way it came, along with the paper. */
+    transition: transform 420ms cubic-bezier(0.45, 0, 0.3, 1) 90ms;
+    pointer-events: none;
+}
+
+.wave[data-past] {
+    opacity: 0;
+    transform: none;
+    transition: opacity 260ms ease;
+}
+
+.menu[data-expanded] .wave {
+    opacity: 1;
+    transform: none;
+    transition:
+        transform 460ms var(--ease),
+        opacity 200ms ease;
+}
+
+.wave canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Where the moving pond cannot be shown, the header has this still one too. */
+:global(#pond[data-state="failed"]) ~ * .wave {
+    background: url("/assets/hero/leaf-pond/still-top.webp") center / auto 100%;
+}
+
+:global(#pond[data-state="failed"]) ~ * .wave canvas {
+    display: none;
+}
+
+/* Each line is one dash as long as itself. Sliding the dash along shortens the line from one end. */
+.glyph {
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+}
+
+.glyph path {
+    transform-box: view-box;
+    transform-origin: 25px 25px;
+    stroke-dasharray: 38 60;
+    /* No longer than the panel takes to lift away, so it is back to three lines when the menu goes. */
+    transition:
+        transform 340ms cubic-bezier(0.5, 0, 0.2, 1),
+        stroke-dashoffset 340ms cubic-bezier(0.5, 0, 0.2, 1),
+        opacity 120ms ease;
+}
+
+.glyph path:nth-child(1) {
+    stroke-dashoffset: 22;
+}
+
+.glyph path:nth-child(3) {
+    stroke-dashoffset: -22;
+}
+
+.menu[data-expanded] .glyph path {
+    transition:
+        transform 560ms cubic-bezier(0.3, 1.25, 0.4, 1) 40ms,
+        stroke-dashoffset 380ms cubic-bezier(0.4, 0, 0.1, 1),
+        opacity 120ms ease 220ms;
+}
+
+.menu[data-expanded] .glyph path:nth-child(1) {
+    stroke-dashoffset: 0;
+    transform: rotate(45deg) translateY(13px);
+}
+
+.menu[data-expanded] .glyph path:nth-child(2) {
+    stroke-dashoffset: 38;
+    opacity: 0;
+}
+
+.menu[data-expanded] .glyph path:nth-child(3) {
+    stroke-dashoffset: 0;
+    transform: rotate(-45deg) translateY(-13px);
+}
+
+/* Only this part scrolls, when the lists are open. It thins out just below the water. */
+.rows {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    padding: 1rem var(--side) 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 1rem;
+    -webkit-mask-image: linear-gradient(transparent, #000 1rem);
+    mask-image: linear-gradient(transparent, #000 1rem);
+}
+
+.rows > * {
+    flex-shrink: 0;
+}
+
+/* One after another behind the paper's edge, and in reverse on the way out. */
+.rows > * {
+    --in: 110ms;
+    --out: 64ms;
+
+    opacity: 0;
+    transform: translateY(-9px);
+    transition:
+        transform 205ms ease-in var(--out),
+        opacity 155ms ease-in var(--out);
+}
+
+.rows > :nth-child(2) {
+    --in: 150ms;
+    --out: 48ms;
+}
+
+.rows > :nth-child(3) {
+    --in: 190ms;
+    --out: 32ms;
+}
+
+.rows > :nth-child(4) {
+    --in: 230ms;
+    --out: 16ms;
+}
+
+.rows > :nth-child(n + 5) {
+    --in: 270ms;
+    --out: 0ms;
+}
+
+.menu[data-expanded] .rows > * {
+    opacity: 1;
+    transform: none;
+    transition:
+        transform 300ms var(--ease) var(--in),
+        opacity 230ms ease-out var(--in);
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-field);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.link.inner {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+/* Wide enough to press, with the arrow itself close to the name. */
+.arrow {
+    display: grid;
+    flex: 0 0 2.75rem;
+    place-items: center start;
+    padding-left: 0.25rem;
+    height: 2.75rem;
+    border-radius: var(--radius-field);
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.arrow svg {
+    transition: transform 380ms cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.arrow[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows 380ms cubic-bezier(0.35, 0, 0.15, 1),
+        visibility 0s 380ms;
+}
+
+.fold[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.fold > ul {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.fold li {
+    --step: 0;
+
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+        opacity 130ms ease-in,
+        translate 380ms cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.fold li:nth-child(2) {
+    --step: 1;
+}
+
+.fold li:nth-child(n + 3) {
+    --step: 2;
+}
+
+.fold[data-open] li {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+        opacity 240ms ease-out calc(50ms + var(--step) * 40ms),
+        translate 320ms var(--ease) calc(50ms + var(--step) * 40ms);
+}
+
+/* At the bottom of the screen, or below the lists when they are open. */
+.talk {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-block: 1.5rem 1.75rem;
+}
+
+.talkLink {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    margin-right: 0.5rem;
+    border-radius: var(--radius-button);
+    color: var(--color-foam);
+    background: linear-gradient(120deg, var(--color-pond), var(--color-deep));
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Only the icon, with room around it for a thumb. The last one ends level with the cross. */
+.social {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-field);
+    color: var(--color-pond);
+}
+
+.social:last-child {
+    margin-right: -0.75rem;
+}
+
+.talkLink,
+.social {
+    transition: scale 260ms cubic-bezier(0.34, 1.4, 0.5, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.talkLink:active,
+.social:active {
+    scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar,
+    .bar *,
+    .menu * {
+        transition: none !important;
+    }
+}

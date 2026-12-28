@@ -7,6 +7,7 @@ export interface ProjectItem {
   id: number
   slug: string
   tag: string
+  /** Shown beside the name. Empty hides it. */
   projectStatus: string
   title: string
   subtitle: string
@@ -17,6 +18,7 @@ export interface ProjectItem {
   role: string
   industry: string
   timeline: string
+  /** Named as in tool-logos.ts, which has their logos. */
   techStack: string[]
   overview: string
   myRole: string
@@ -47,7 +49,7 @@ const allProjects: ProjectItem[] = [
     image:
       'https://i.postimg.cc/C5mPcMwV/Screenshot-2026-06-16-224104.png',
     video: 'https://api-f.streamable.com/api/v1/videos/fs0u3o/mp4',
-    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Supabase', 'TypeScript', 'Google Auth', 'Supabase Auth', 'AWS', 'Vercel', 'Resend', 'MapBox', 'Bunny.net'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Supabase', 'Google Auth', 'Mapbox', 'Resend', 'Vercel', 'AWS', 'Bunny.net'],
     overview:
       '"Unveiling Our Legacy" is a community initiative led by the St. Joseph District Emergency Organisation (DEO). We have mapped key landmarks across the parish, from the Parris Hill Mural to historic churches and natural wonders. ',
     myRole:
@@ -58,6 +60,7 @@ const allProjects: ProjectItem[] = [
       'For the improvement of performance of the Virtual Map, I used Supabase to create a database of the murals and sites, and then fetched the data from the database to populate the map. This way, we can easily manage the data without having to hard-code it into the codebase.',
     outcome:
       'The project is still in progress, but the majority of the website is live and the map is functional. We continue to receive positive feedback from the community and other stakeholders, and I am excited to continue working on this project.',
+    liveUrl: 'https://st-joseph-legacy-project-three.vercel.app/',
     credits: [
       {
         name: 'Shaquon Hamilton',
@@ -98,7 +101,7 @@ const allProjects: ProjectItem[] = [
     id: 3,
     slug: 'taste-barbados',
     tag: 'Cuisine',
-    projectStatus: 'In Progress',
+    projectStatus: 'Completed',
     year: '2026',
     client: 'N/A',
     role: 'Product Design & Coder',
@@ -109,7 +112,7 @@ const allProjects: ProjectItem[] = [
       'Finding your next favourite food spot in Barbados, all in one place.',
     image: '/assets/taste-barbados-poster.jpg',
     video: '/assets/taste-barbados-cover.mp4',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Motion', 'GSAP', 'Mapbox', 'Supabase', 'Resend', 'OpenAI', 'Vercel', 'Claude Code'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'shadcn/ui', 'Motion', 'GSAP', 'Mapbox', 'Supabase', 'Resend', 'OpenAI', 'Vercel', 'Claude Code'],
     overview:
       'Taste Barbados is a food discovery site for Barbados founded by Lamar Cox (myself) and Shaquon Hamilton. It brings together restaurants, bakeries, food trucks, rum shops, cafés, caterers and roadside stalls, so locals and visitors can find somewhere good to eat without digging through scattered social media pages. People can browse spots on a map, filter by what they’re craving, save favourites, and ask an AI assistant for recommendations. Business owners can apply to list their spot and manage it themselves.',
     myRole:
@@ -214,6 +217,34 @@ const allProjects: ProjectItem[] = [
     outcome:
       'The final page makes the foresight offer easier to evaluate and gives the project a stronger editorial presence.',
     liveUrl: '/projects/navigating-change-with-strategic-foresight',
+  },
+  // Only what Wuna's own site and code say. The empty fields are still to be written.
+  {
+    id: 7,
+    slug: 'wuna',
+    tag: 'Studio',
+    projectStatus: 'In Progress',
+    year: '2026',
+    client: '',
+    role: 'Co-founder',
+    industry: '',
+    timeline: '',
+    title: 'Wuna',
+    subtitle: 'A Barbados studio that builds websites, apps and prototypes.',
+    image: '/assets/social-preview.jpg',
+    techStack: ['Next.js', 'TypeScript', 'Tailwind'],
+    overview: '',
+    myRole: '',
+    problems: '',
+    solutions: '',
+    outcome: '',
+    liveUrl: 'https://wunastudio.com/',
+    credits: [
+      {
+        name: 'Shaquon Hamilton',
+        url: 'https://www.shaquonhamilton.com',
+      },
+    ],
   },
 ]
 

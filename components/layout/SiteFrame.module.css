@@ -1,0 +1,28 @@
+/*
+ * A page that is exactly one screen. What it says keeps its own height, and the pond gives up as much of its own as
+ * that takes. Only a window too short for even the words can still be scrolled, so nothing is ever out of reach.
+ */
+body:has(.oneScreen) {
+    height: 100dvh;
+}
+
+body:has(.oneScreen) > :global(#pond) {
+    flex: 0 1 var(--pond-height);
+    min-height: 0;
+    overflow: hidden;
+}
+
+body:has(.oneScreen) > :global(#pond) > div {
+    height: 100%;
+}
+
+body:has(.oneScreen) > main {
+    display: grid;
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* The last line goes to the foot of the screen. */
+.oneScreen {
+    grid-template-rows: 1fr auto;
+}

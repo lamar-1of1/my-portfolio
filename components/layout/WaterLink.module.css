@@ -1,0 +1,42 @@
+.water {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-foam);
+    /* Shown until the water is ready to draw. */
+    background-image: linear-gradient(120deg, var(--color-pond), var(--color-deep));
+    transition: scale 260ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.water[data-live="true"] {
+    background-image: none;
+}
+
+.water:active {
+    scale: 0.97;
+}
+
+.pool {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* A second, darker label that only shows below the waterline. */
+.sunk {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    clip-path: inset(100% 0 0);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .water {
+        transition-duration: 0s;
+    }
+}

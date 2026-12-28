@@ -1,31 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Inter } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer"; // Import your footer component here
-import { GuideRail } from "@/components/shared/GuideRail"; // Import your guide rail component here
+import { PondHeader } from "@/components/layout/PondHeader";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 
-const geistSans = Geist({
+const onest = Onest({
     subsets: ["latin"],
     variable: "--font-sans",
 });
 
-const interSans = Inter({
-    subsets: ["latin"],
-    variable: "--font-inter",
-});
-
 export const metadata: Metadata = {
-    metadataBase: new URL(
-        process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-    ),
+    metadataBase: new URL(SITE_URL),
     title: "Lamar | Portfolio",
     description:
         "Developer and designer crafting focused digital experiences.",
     icons: {
-        icon: "/icon.png",
+        icon: [
+            { url: "/leaf-icon-blue.svg", type: "image/svg+xml" },
+            // Browsers take the one above for their tabs. This bare leaf is for apps that show a link with an icon beside it.
+            { url: "/leaf-icon-bare.png", type: "image/png", sizes: "512x512" },
+        ],
     },
     openGraph: {
         title: "Lamar | Portfolio",
@@ -34,10 +30,10 @@ export const metadata: Metadata = {
         type: "website",
         images: [
             {
-                url: "/assets/brand-social-preview-Photoroom.png",
+                url: "/assets/social-preview.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Lamar portfolio brand mark",
+                alt: "A white leaf logo on a painted pond",
             },
         ],
     },
@@ -47,7 +43,7 @@ export const metadata: Metadata = {
         title: "Lamar | Portfolio",
         description:
             "Developer and designer crafting focused digital experiences.",
-        images: ["/assets/brand-social-preview.jpg"],
+        images: ["/assets/social-preview.jpg"],
     },
 };
 
@@ -79,27 +75,19 @@ export default function RootLayout({
             // Browser extensions (e.g. VPNs) add attributes to <html> before React loads.
             suppressHydrationWarning
             className={cn(
-                "h-full",
                 "antialiased",
-                geistSans.variable,
-                interSans.variable,
+                onest.variable,
             )}
         >
             <head>
                 <script dangerouslySetInnerHTML={{ __html: resetScrollOnReload }} />
             </head>
-            <body className="bg-zinc-50 text-zinc-950">
+            <body className="flex min-h-dvh flex-col bg-paper text-ink">
                 <SmoothScroll />
-                <Navbar />
-
-                <GuideRail side="left" />
-                <GuideRail side="right" />
-                <main className="relative min-h-screen px-8">
+                <PondHeader />
+                <main className="relative flex-1 px-8">
                     {children}
                 </main>
-                <div>
-                    <Footer />
-                </div>
             </body>
         </html>
     );

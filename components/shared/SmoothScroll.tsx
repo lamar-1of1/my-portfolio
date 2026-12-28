@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { scrollToHash } from "@/lib/smooth-scroll";
+import { holdWheel, startWheel } from "@/lib/wheel";
 
 const isPlainPrimaryClick = (event: MouseEvent) =>
     event.button === 0 &&
@@ -21,6 +22,13 @@ const getAnchorFromTarget = (target: EventTarget | null) => {
 export function SmoothScroll() {
     const pathname = usePathname();
     const router = useRouter();
+
+    useEffect(() => startWheel(), []);
+
+    // A new page starts still, not carried on by the last turn of the wheel.
+    useEffect(() => {
+        holdWheel()();
+    }, [pathname]);
 
     useEffect(() => {
         const scrollToCurrentHash = () => {

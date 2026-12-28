@@ -1,0 +1,95 @@
+/* The site's small touches: two-tone words, stickers, ripples and dotted links. */
+
+/* Quiet words, with the ones that matter in ink. */
+.words {
+    color: var(--color-ink-soft);
+}
+
+.words b {
+    color: var(--color-ink);
+    font-weight: 500;
+}
+
+.sticker {
+    flex: none;
+    overflow: visible;
+    rotate: -7deg;
+    filter: drop-shadow(0 1.5px 1.5px rgb(18 50 90 / 0.28)) drop-shadow(0 4px 6px rgb(18 50 90 / 0.14));
+}
+
+.sticker[data-tilt="right"] {
+    rotate: 6deg;
+}
+
+/* Pressed onto the page a moment after the words around it: at the top with the page, further down as they arrive. */
+@media (prefers-reduced-motion: no-preference) {
+    .sticker {
+        scale: calc(1 - var(--drift, 0) * 0.45);
+        transition: scale 900ms var(--ease-water) calc(var(--wait, 0ms) + 120ms);
+    }
+
+    h1 .sticker {
+        animation: press 900ms var(--ease-water) 450ms backwards;
+    }
+
+    h1 .sticker[data-tilt="right"] {
+        animation-delay: 600ms;
+    }
+}
+
+@keyframes press {
+    from {
+        opacity: 0;
+        scale: 0.45;
+        rotate: -24deg;
+    }
+}
+
+/* Two rings either side of a few words, as if they had just touched the water. */
+.ripples {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34em;
+    white-space: nowrap;
+}
+
+.ring {
+    flex: none;
+    width: 0.66em;
+    height: 1.1em;
+    fill: none;
+    stroke: var(--color-lagoon);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    /* They spread outwards from the words, as rings on water do. */
+    opacity: calc(1 - var(--away, 0));
+    translate: calc(var(--drift, 0) * 0.55em) 0;
+    transition:
+        opacity 600ms ease-out calc(var(--wait, 0ms) + 260ms),
+        translate 1000ms var(--ease-water) calc(var(--wait, 0ms) + 260ms);
+}
+
+.ring:last-child {
+    scale: -1 1;
+    translate: calc(var(--drift, 0) * -0.55em) 0;
+}
+
+/* A row of round dots, which the browser's own dotted underline does not draw everywhere. */
+.dotted {
+    --dot: var(--color-lagoon);
+
+    padding-bottom: 0.22em;
+    border-radius: 2px;
+    color: var(--color-ink);
+    font-weight: 500;
+    background: radial-gradient(circle, var(--dot) 1.15px, transparent 1.5px) 0 100% / 5.2px 4px repeat-x;
+    transition: color 200ms ease-out;
+}
+
+@media (hover: hover) {
+    .dotted:hover {
+        --dot: var(--color-pond);
+
+        color: var(--color-deep);
+    }
+}

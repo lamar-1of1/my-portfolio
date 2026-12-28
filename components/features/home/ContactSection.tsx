@@ -219,8 +219,8 @@ export function ContactSection() {
         >
             <SectionHeader number={3} title="Contact" meta="Let's build" />
 
-            <div className="grid overflow-hidden border-y border-dashed border-zinc-950/10 lg:grid-cols-[minmax(0,1fr)_24rem]">
-                <aside className="border-b border-dashed border-zinc-950/10 p-5 sm:p-6 lg:border-b-0 lg:border-r lg:p-8">
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
+                <aside>
                     <div className="max-w-xl">
                         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
                             Start a project
@@ -256,7 +256,7 @@ export function ContactSection() {
                     </ul>
                 </aside>
 
-                <aside className="p-5 sm:p-6 lg:p-8">
+                <aside className="rounded-2xl border border-zinc-950/10 bg-white p-5 sm:p-6">
                     <form onSubmit={handleContactSubmit} className="grid gap-4">
                         <div className="flex items-center gap-3 text-sm font-semibold text-zinc-950">
                             <MessageSquare
@@ -280,7 +280,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="name"
-                                className="h-12 rounded-full border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-full border border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Your name"
                             />
                         </label>
@@ -299,7 +299,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 autoComplete="email"
-                                className="h-12 rounded-full border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="h-12 rounded-full border border-zinc-950/10 bg-zinc-950/[0.015] px-5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="you@example.com"
                             />
                         </label>
@@ -317,7 +317,7 @@ export function ContactSection() {
                                 }}
                                 required
                                 rows={6}
-                                className="resize-none rounded-3xl border border-dashed border-zinc-950/10 bg-zinc-950/[0.015] px-5 py-3.5 text-sm leading-6 text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
+                                className="resize-none rounded-3xl border border-zinc-950/10 bg-zinc-950/[0.015] px-5 py-3.5 text-sm leading-6 text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-emerald-500/40 focus:bg-emerald-400/[0.03]"
                                 placeholder="Share the idea, timeline, or what feels stuck."
                             />
                         </label>

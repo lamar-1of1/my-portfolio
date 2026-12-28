@@ -5,6 +5,147 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Room for the menu beside the page. A phone on its side is wide enough, but too short, so it keeps the phone's bar. */
+@custom-variant beside {
+    @media (width >= 48rem) and (height >= 36rem) {
+        @slot;
+    }
+}
+
+/* A phone on its side, or any window that short. */
+@custom-variant sideways {
+    @media (width >= 40rem) and (height < 36rem) {
+        @slot;
+    }
+}
+
+/*
+ * The site's style palette. Every page takes its colours, type, corners, shadows and
+ * spacing from here, so changing a value here changes it everywhere.
+ */
+@theme static {
+    /* Base */
+    --color-paper: #f9f7f0;
+    --color-foam: #fffdf6;
+    --color-ink: #1d2b3a;
+    --color-ink-soft: #586573;
+    --color-line: #d9dad6;
+
+    /* Water, light to deep */
+    --color-mist: #cbecf3;
+    --color-shallow: #9bd9ec;
+    --color-lagoon: #6fc0e2;
+    --color-pond: #2378ba;
+    --color-deep: #1a58a3;
+
+    /* Accents from the painting, for small touches */
+    --color-leaf: #acc473;
+    --color-sun: #edd564;
+    --color-petal: #e5b6bd;
+    --color-lavender: #d8d0f6;
+
+    /* Type: Onest throughout */
+    --text-display: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
+    --text-display--line-height: 1.1;
+    --text-display--letter-spacing: -0.03em;
+    --text-display--font-weight: 500;
+    --text-section: clamp(1.625rem, 1.41rem + 0.8vw, 2.125rem);
+    --text-section--line-height: 1.15;
+    --text-section--letter-spacing: -0.025em;
+    --text-section--font-weight: 500;
+    --text-title: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+    --text-title--line-height: 1.2;
+    --text-title--letter-spacing: -0.02em;
+    --text-title--font-weight: 500;
+    --text-lead: 1.125rem;
+    --text-lead--line-height: 1.55;
+    --text-lead--letter-spacing: -0.01em;
+    --text-body: 1rem;
+    --text-body--line-height: 1.6;
+    --text-small: 0.875rem;
+    --text-small--line-height: 1.5;
+
+    /* Corners. Plain rounding, for browsers without squircles; see below. Never a full circle. */
+    --radius-button: 1.125rem;
+    --radius-panel: 1.5rem;
+    --radius-field: 0.75rem;
+
+    /* Depth */
+    --shadow-card: 0 6px 20px -8px rgb(18 62 110 / 0.22);
+    --shadow-float: 0 10px 30px -10px rgb(18 62 110 / 0.45);
+
+    /* Layout */
+    --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+    --container-text: 42rem;
+
+    /* Motion */
+    --ease-water: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Squircles, the same corners as Bzara Beauty. The curve starts earlier than a plain
+ * rounded corner, so each radius is larger to look the same size. The number sets how
+ * round they are: 1 is a plain rounded corner, 2 is Bzara's squircle.
+ */
+@supports (corner-shape: squircle) {
+    :root {
+        --radius-button: 999px;
+        --radius-panel: 34px;
+        --radius-field: 22px;
+    }
+
+    @layer base {
+        *,
+        ::before,
+        ::after {
+            corner-shape: superellipse(1.5);
+        }
+    }
+}
+
+/* Frosted glass, for anything that floats over the page. */
+@utility glass {
+    border: 1px solid rgb(255 255 255 / 0.75);
+    background-image: var(--glass-tint);
+    background-origin: border-box;
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.55),
+        inset 0 -8px 14px -10px rgb(255 255 255 / 0.5),
+        var(--shadow-float);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+}
+
+/* The quiet button; the main one is the water button, components/layout/WaterLink.tsx. */
+@utility button-line {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1.5rem;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-button);
+    font-weight: 500;
+    line-height: 1;
+    transition:
+        background-color 200ms ease-out,
+        color 200ms ease-out;
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: var(--color-ink);
+            color: var(--color-paper);
+        }
+    }
+}
+
+@utility focus-ring {
+    &:focus-visible {
+        outline: 2px solid var(--color-deep);
+        outline-offset: 2px;
+    }
+}
+
 /*
  * Shared page frame. Sits inside <main>'s px-8 gutter, so every page, the
  * navbar and the footer put their content edge in the same place. Content
@@ -14,7 +155,32 @@
     @apply mx-auto w-full max-w-7xl md:px-8 lg:px-12;
 }
 
+/* The height of the pond that heads every page. The logo is placed from it too. */
+:root {
+    /* What the glass above is tinted with. */
+    --glass-tint: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--color-paper) 80%, transparent),
+        color-mix(in srgb, var(--color-mist) 66%, transparent) 48%,
+        color-mix(in srgb, var(--color-lavender) 74%, transparent)
+    );
+    --pond-height: min(max(45dvh, 270px), 54.8vw);
+
+    /* A phone on its side is so short that the pond would fill it. The painting is five times as wide as it is tall. */
+    @variant sideways {
+        --pond-height: max(45dvh, 20vw);
+    }
+}
+
 html {
+    /* Room for the scrollbar is always kept, so nothing moves sideways when it appears. */
+    scrollbar-gutter: stable;
+
+    /* On a phone it would only show as extra margin on the right. */
+    @media (width < 48rem) {
+        scrollbar-gutter: auto;
+    }
+
     scrollbar-color: rgba(161, 161, 170, 0.8) rgba(244, 244, 245, 0.9);
     scrollbar-width: thin;
 }
@@ -22,10 +188,6 @@ html {
 * {
     scrollbar-color: rgba(161, 161, 170, 0.8) rgba(244, 244, 245, 0.9);
     scrollbar-width: thin;
-}
-
-body {
-    scrollbar-gutter: stable;
 }
 
 *::-webkit-scrollbar {
@@ -52,7 +214,7 @@ body {
 }
 
 .font-inter {
-    font-family: "Inter", var(--font-sans), Arial, sans-serif;
+    font-family: var(--font-sans), Arial, sans-serif;
 }
 
 .footer-watermark {
@@ -101,7 +263,7 @@ body {
 <uniquifier>: Use a unique and descriptive class name */
 
 /* .inter {
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-sans), sans-serif;
     font-optical-sizing: auto;
     font-weight: 800;
     font-style: normal;
@@ -362,13 +524,6 @@ details[open]>.project-mobile-details .project-mobile-details-inner {
 
 .tech-stack-marquee:hover {
   animation-play-state: paused;
-}
-
-@media (max-width: 767px) {
-  #about,
-  #about * {
-    min-width: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

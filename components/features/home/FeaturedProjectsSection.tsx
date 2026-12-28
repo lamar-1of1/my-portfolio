@@ -72,7 +72,7 @@ export function FeaturedProjectsSection() {
                                 ))}
                             </ul>
 
-                            <div className="mt-6 flex items-center justify-between gap-4 border-t border-dashed border-zinc-950/10 pt-4">
+                            <div className="mt-6 flex items-center justify-between gap-4 border-t border-zinc-950/10 pt-4">
                                 <span className="truncate text-sm text-zinc-500">
                                     {project.role}
                                 </span>
