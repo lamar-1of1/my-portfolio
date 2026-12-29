@@ -104,7 +104,7 @@ const allProjects: ProjectItem[] = [
     projectStatus: 'Completed',
     year: '2026',
     client: 'N/A',
-    role: 'Product Design & Coder',
+    role: 'Co-founder · Product Design & Coder',
     industry: 'Food & Drink, Restaurants, Tourism & Travel, Hospitality, Local Business, Community, Small Business, Marketplace / Directory, Caribbean, Barbados',
     timeline: '5 weeks',
     title: 'Taste Barbados',
