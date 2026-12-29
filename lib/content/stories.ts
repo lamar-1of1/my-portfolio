@@ -73,11 +73,36 @@ export const STORIES: Record<string, Story> = {
             },
         ],
     },
-    // Its story is still to be written.
     wuna: {
         line: "A Barbados studio that builds websites, apps and prototypes.",
         short: "A Barbados studio building websites and apps.",
-        parts: [],
+        parts: [
+            {
+                title: "The studio",
+                text: "A two-person technology studio in Barbados. Shaq and I design and build websites, online shops and apps.",
+            },
+            {
+                title: "What I did",
+                text: "I co-founded Wuna and build its projects with Shaq.",
+            },
+            {
+                title: "The problem",
+                isPainted: true,
+                text: "Good Barbados businesses are hard to find online. Only the regulars know them, owners answer the same questions all day, and orders are taken by hand.",
+            },
+            {
+                title: "How we work",
+                text: "Five steps from quote to launch, with the price agreed in writing first and an early version to see while changes are still easy.",
+            },
+            {
+                title: "The site",
+                text: "A surf instructor's booking demo shows how we work, and the workbench lets visitors design something and watch it appear on a laptop.",
+            },
+            {
+                title: "Where it is now",
+                text: "Live at wunastudio.com, with Taste Barbados, Unveiling Our Legacy and Taulu among its projects.",
+            },
+        ],
     },
 };
 
