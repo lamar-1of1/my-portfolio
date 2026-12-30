@@ -11,6 +11,8 @@ interface ProjectFilmProps {
     title: string;
     /** Its first picture can wait until it is nearly in sight. */
     isFurtherDown?: boolean;
+    /** Fills a card that is a link itself: only the button is pressed, and the rest goes through to the card. */
+    isInCard?: boolean;
 }
 
 /** Its picture fades in once it is all there. It may have loaded before the script did. */
@@ -23,7 +25,7 @@ const showPicture = (picture: HTMLImageElement | null) => {
  * loads then, fading in over the picture as soon as it can play. Phones see the middle of it, in a taller shape.
  * It stops once it is out of sight. Made in design-samples/showcase-videos.
  */
-export function ProjectFilm({ name, title, isFurtherDown = false }: ProjectFilmProps) {
+export function ProjectFilm({ name, title, isFurtherDown = false, isInCard = false }: ProjectFilmProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -54,8 +56,14 @@ export function ProjectFilm({ name, title, isFurtherDown = false }: ProjectFilmP
     const Icon = isPlaying ? Pause : Play;
 
     return (
-        // Isolated, so its button stays under the bar at the top of the page. On a phone on its side all of it fits below that bar.
-        <div className="relative isolate overflow-hidden rounded-panel sideways:max-w-[calc((100svh-4rem)*16/9)] bg-[linear-gradient(160deg,var(--color-mist),var(--color-foam))] shadow-card">
+        <div
+            className={cn(
+                "relative overflow-hidden bg-[linear-gradient(160deg,var(--color-mist),var(--color-foam))]",
+                // On its own it is isolated, so its button stays under the bar at the top of the page. On a phone on its side
+                // all of it fits below that bar. In a card it must not be, for the button to be over the card's link.
+                isInCard ? "size-full" : "isolate rounded-panel shadow-card sideways:max-w-[calc((100svh-4rem)*16/9)]",
+            )}
+        >
             {/* eslint-disable-next-line @next/next/no-img-element -- already the size it is shown at */}
             <img
                 ref={showPicture}
@@ -65,7 +73,10 @@ export function ProjectFilm({ name, title, isFurtherDown = false }: ProjectFilmP
                 fetchPriority={isFurtherDown ? "auto" : "high"}
                 decoding="async"
                 onLoad={(event) => showPicture(event.currentTarget)}
-                className="block aspect-4/3 w-full object-cover opacity-0 transition-opacity duration-700 ease-out data-ready:opacity-100 noscript:opacity-100 sm:aspect-video"
+                className={cn(
+                    "block w-full object-cover opacity-0 transition-opacity duration-700 ease-out data-ready:opacity-100 noscript:opacity-100",
+                    isInCard ? "h-full" : "aspect-4/3 sm:aspect-video",
+                )}
             />
             <video
                 ref={videoRef}
@@ -96,7 +107,10 @@ export function ProjectFilm({ name, title, isFurtherDown = false }: ProjectFilmP
                 onClick={toggle}
                 aria-label={`${isPlaying ? "Pause" : "Play"} the ${title} video`}
                 aria-busy={isLoading}
-                className="focus-ring absolute bottom-2 right-2 z-10 grid size-11 cursor-pointer place-items-center rounded-[37%]"
+                className={cn(
+                    "focus-ring absolute z-10 grid size-11 cursor-pointer place-items-center rounded-[37%]",
+                    isInCard ? "bottom-3 right-3" : "bottom-2 right-2",
+                )}
             >
                 <span className="relative grid size-8 place-items-center rounded-[37%] bg-ink/65 text-foam transition-[scale] duration-200 ease-out in-active:scale-90">
                     {/* The edge glows while the film loads. */}

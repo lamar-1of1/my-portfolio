@@ -3,19 +3,24 @@ import { ArrowRight } from "lucide-react";
 import { StopLink } from "@/components/layout/StopLink";
 import { STOPS } from "@/lib/content/stops";
 
-const ALL = STOPS.find(({ href }) => href === "/projects");
+interface AllProjectsLinkProps {
+    /** Instead of "See all", which goes beside a heading. */
+    label?: string;
+    of?: "projects" | "logos";
+}
 
-/** To the page with every project on it. It can be pressed a little above and below. */
-export function AllProjectsLink({ label }: { /** Instead of "See all", which goes beside a heading. */ label?: string }) {
-    return ALL && (
+/** To the page with every project on it, or every logo. It can be pressed a little above and below. */
+export function AllProjectsLink({ label, of = "projects" }: AllProjectsLinkProps) {
+    const all = STOPS.find(({ href }) => href === `/${of}`);
+    return all && (
         <StopLink
-            stop={ALL}
+            stop={all}
             className="focus-ring group relative inline-flex shrink-0 items-center gap-1.5 rounded-field font-medium text-deep after:absolute after:-inset-x-2 after:-inset-y-2.5"
         >
             <span>
                 {label ?? (
                     <>
-                        See all<span className="sr-only"> projects</span>
+                        See all<span className="sr-only"> {of}</span>
                     </>
                 )}
             </span>

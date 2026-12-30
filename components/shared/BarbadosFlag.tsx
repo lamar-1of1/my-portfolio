@@ -9,7 +9,7 @@ export function BarbadosFlag({ className }: { className?: string }) {
             alt=""
             width={1200}
             height={800}
-            className={cn("inline-block h-[0.86em] w-auto rounded-[0.2em] align-[-0.06em] shadow-[0_0_0_1px_rgb(18_50_90/0.12),0_1px_2px_rgb(18_50_90/0.25)]", className)}
+            className={cn("inline-block h-[0.86em] w-auto rounded-[0.2em] align-[-0.08em] shadow-[0_0_0_1px_rgb(18_50_90/0.12),0_1px_2px_rgb(18_50_90/0.25)]", className)}
         />
     );
 }

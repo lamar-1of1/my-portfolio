@@ -1,66 +1,126 @@
-/* A cover from edge to edge. Its top is left calm for the words, and it darkens at the foot for the buttons. */
+/*
+ * The name on the project's own colour, and its site below. Set --head to how tall the coloured top
+ * is, --ratio to the shape of the picture, --most to the tallest it can be, and --tuck to round the picture's top corners.
+ */
 .card {
     --round: calc(var(--radius-panel) * 1.15);
-    --inset: 1.125rem;
+    --inset: 1rem;
+    --tile: 2.375rem;
 
     position: relative;
     isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     width: 100%;
-    aspect-ratio: var(--ratio, 4 / 5);
     overflow: clip;
     border-radius: var(--round);
-    background: var(--deep, var(--color-deep));
+    background: var(--own, var(--color-deep));
     color: var(--words, #fff);
     container: card / inline-size;
     transition: scale 250ms var(--ease-water);
     -webkit-tap-highlight-color: transparent;
 }
 
-/* --main is the "Read more" button. --left and --right are what the glossy tile catches. */
+/*
+ * --own is the card, and --main its "Read more" button and arrow, unless the arrow has a --go. --deep is the
+ * dark behind the buttons, when it is not the card's own colour.
+ * --icon is how much of its tile the icon fills, by how its edges are shaped.
+ */
 .parish {
-    --deep: #0a4a55;
+    --own: #0b3d48;
     --main: #15788c;
-    --left: #1fa3c4;
-    --right: #4fc06a;
+    --go: #1a93ad;
+    --icon: 90%;
 }
 
 .taste {
-    --deep: #4a1e0e;
+    --own: #ffe9bd;
     --main: #b8431c;
+    --icon: 84%;
     --words: #451a0b;
-    --left: #ffb52e;
-    --right: #ff7a4d;
+    --deep: #4a1e0e;
 }
 
 .studio {
-    --deep: #2b1a78;
+    --own: #171020;
     --main: #5b45e0;
-    --left: #5a4bff;
-    --right: #ff5fa8;
+    --icon: 76%;
 }
 
-/* A bright rim, over the cover. */
-.card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    box-shadow:
-        inset 0 1.5px 1px rgb(255 255 255 / 0.45),
-        inset 0 0 0 1px rgb(255 255 255 / 0.18);
-    pointer-events: none;
+.top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--head, 4rem);
+    padding-inline: var(--inset);
+}
+
+.tile,
+.arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: calc(var(--tile) * 0.4);
+}
+
+.tile {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(18 50 90 / 0.1);
+}
+
+.tile img {
+    width: var(--icon, 76%);
+    height: var(--icon, 76%);
+    object-fit: contain;
+}
+
+.arrow {
+    background: var(--go, var(--main, var(--color-pond)));
+    color: #fff;
+    transition: background-color 200ms ease-out;
+}
+
+.arrow svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 2.6;
+}
+
+.words {
+    flex: 1;
+    min-width: 0;
+}
+
+.name {
+    font-size: clamp(1rem, 5.4cqw, 1.3125rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+/* Under the name, always on one line, and only where that fits. */
+.line {
+    display: none;
+    margin-top: 0.0625rem;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.85;
 }
 
 .cover {
-    position: absolute;
-    inset: 0;
+    display: block;
+    width: 100%;
+    max-height: var(--most, none);
+    aspect-ratio: var(--ratio, 1);
+    overflow: clip;
+    border-radius: var(--tuck, 0) var(--tuck, 0) 0 0;
 }
 
-.cover img {
+.window {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -68,60 +128,29 @@
     transition: scale 900ms var(--ease-water);
 }
 
-.card[data-buttons] .cover::after {
+/* With buttons, the site is a window that runs on behind them, darkening. */
+.card[data-buttons] {
+    display: flex;
+    flex-direction: column;
+}
+
+.card[data-buttons] .cover {
+    width: auto;
+    margin-inline: 0.75rem;
+    aspect-ratio: var(--ratio, 13 / 12);
+    border-radius: calc(var(--round) - 0.75rem) calc(var(--round) - 0.75rem) 0 0;
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.35),
+        0 6px 24px rgb(20 10 10 / 0.4);
+}
+
+.card[data-buttons]::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
     height: 10rem;
-    background: linear-gradient(to top, color-mix(in srgb, var(--deep) 94%, transparent) 45%, transparent);
-}
-
-.words {
-    z-index: 2;
-    padding: var(--inset) var(--inset) 0;
-}
-
-.top {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.tile {
-    --tile: 2.5rem;
-
-    display: grid;
-    flex: none;
-    place-items: center;
-}
-
-.tile img {
-    width: 64%;
-    height: 64%;
-    object-fit: contain;
-}
-
-.name {
-    min-width: 0;
-    font-size: clamp(1.1875rem, 6.2cqw, 1.375rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-}
-
-/* Written to fit on two lines (lib/content/stories.ts), and never on more. */
-.line {
-    display: -webkit-box;
-    max-width: 19rem;
-    margin-top: 0.75rem;
-    overflow: hidden;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.4;
-    text-wrap: balance;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    background: linear-gradient(to top, color-mix(in srgb, var(--deep, var(--own)) 94%, transparent) 45%, transparent);
+    pointer-events: none;
 }
 
 /* Pressing anywhere on the card is pressing this. */
@@ -129,6 +158,7 @@
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1; /* over the film, but under its button */
     border-radius: var(--round);
 }
 
@@ -142,11 +172,13 @@
 }
 
 .buttons {
-    z-index: 3;
+    /* Over the dark. Never positioned, though, as "Read more" covers the whole card and not only this row. */
+    z-index: 1;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: 0.625rem;
+    margin-top: calc(-3rem - var(--inset));
     padding: 0 var(--inset) var(--inset);
 }
 
@@ -167,9 +199,9 @@
 /* Over the rest of the card, which belongs to the other button. */
 .visit {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     background: #fffdf6;
-    color: var(--deep);
+    color: var(--deep, var(--own));
 }
 
 .visit:focus-visible {
@@ -182,42 +214,63 @@
     color: #fff;
 }
 
-.card:active {
+/* Only a card that opens something, and not for the button of its film, which is not a press on the card. */
+.card:has(.whole):active:not(:has(button:active)) {
     scale: 0.985;
 }
 
 @media (hover: hover) {
-    .card:hover .cover img {
+    .card:hover .window {
         scale: 1.025;
+    }
+
+    .card:hover .arrow {
+        background: color-mix(in srgb, var(--go, var(--main, var(--color-pond))) 86%, #fff);
+    }
+}
+
+@container card (width < 19rem) {
+    .top {
+        gap: 0.5rem;
+        padding-inline: 0.75rem;
+    }
+
+    .tile,
+    .arrow {
+        --tile: 1.875rem;
+    }
+}
+
+@container card (width >= 24rem) {
+    .line {
+        display: block;
     }
 }
 
 @container card (width >= 34rem) {
-    .words {
-        padding: 1.75rem 2rem 0;
-    }
-
     .top {
-        gap: 0.875rem;
+        gap: 0.9375rem;
+        padding-inline: 1.5rem;
     }
 
-    .tile {
-        --tile: 3rem;
+    .tile,
+    .arrow {
+        --tile: 2.75rem;
     }
 
     .name {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
     }
 
     .line {
-        max-width: 21rem;
-        font-size: 1.125rem;
+        font-size: 1rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .card,
-    .cover img {
+    .arrow,
+    .window {
         transition: none;
     }
 }

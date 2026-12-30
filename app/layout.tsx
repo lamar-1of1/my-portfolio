@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Onest } from "next/font/google";
 import "./globals.css";
+import { shareAs } from "@/lib/share";
 import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { PondHeader } from "@/components/layout/PondHeader";
@@ -11,11 +12,13 @@ const onest = Onest({
     variable: "--font-sans",
 });
 
+const title = "Lamar | Websites and apps, made in Barbados";
+const description = "I design and build websites and apps. See what I\u2019ve made and tell me what you\u2019re making.";
+
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: "Lamar | Portfolio",
-    description:
-        "Developer and designer crafting focused digital experiences.",
+    title,
+    description,
     icons: {
         icon: [
             { url: "/leaf-icon-blue.svg", type: "image/svg+xml" },
@@ -23,28 +26,13 @@ export const metadata: Metadata = {
             { url: "/leaf-icon-bare.png", type: "image/png", sizes: "512x512" },
         ],
     },
-    openGraph: {
-        title: "Lamar | Portfolio",
-        description:
-            "Developer and designer crafting focused digital experiences.",
-        type: "website",
-        images: [
-            {
-                url: "/assets/social-preview.jpg",
-                width: 1200,
-                height: 630,
-                alt: "A white leaf logo on a painted pond",
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        creator: "@mxtro1OF1",
-        title: "Lamar | Portfolio",
-        description:
-            "Developer and designer crafting focused digital experiences.",
-        images: ["/assets/social-preview.jpg"],
-    },
+    ...shareAs({
+        path: "/",
+        title,
+        description,
+        picture: "home",
+        alt: "Lamar\u2019s name and leaf logo on a painted pond, with three projects\u2019 logos resting on lily pads",
+    }),
 };
 
 // On a page reload, start at the top: drop any #section left in the URL by an

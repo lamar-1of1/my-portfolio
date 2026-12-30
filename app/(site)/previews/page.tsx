@@ -4,8 +4,11 @@ import type { ReactNode } from "react";
 
 import { metadata as site } from "@/app/layout";
 import { Stage } from "@/components/layout/Stage";
+import { LOGOS } from "@/lib/content/logos";
 import { cardData } from "@/lib/content/projects";
 
+import { metadata as logos } from "../logos/page";
+import { generateMetadata as logoMetadata } from "../logos/[slug]/page";
 import { metadata as projects } from "../projects/page";
 import { generateMetadata as projectMetadata } from "../projects/[slug]/page";
 
@@ -36,6 +39,8 @@ export default async function PreviewsPage() {
         ...(await Promise.all(
             cardData.map(async ({ slug }) => read(`/projects/${slug}`, await projectMetadata({ params: Promise.resolve({ slug }) }))),
         )),
+        read("/logos", logos),
+        ...(await Promise.all(LOGOS.map(async ({ slug }) => read(`/logos/${slug}`, await logoMetadata({ params: Promise.resolve({ slug }) }))))),
     ];
 
     return (
@@ -87,20 +92,20 @@ function Picture({ image }: { image: string }) {
 
 function WhatsApp({ path, title, description, image }: Preview) {
     return (
-        <div className="max-w-88 rounded-2xl bg-[#d9fdd3] p-1 text-[#111b21] shadow-[0_1px_1px_rgb(11_20_26/0.16)]">
-            <div className="overflow-hidden rounded-xl bg-[#cbf3c4]">
+        <div className="max-w-88 rounded-2xl bg-[#144d37] p-1 text-[#e9edef] shadow-[0_1px_1px_rgb(11_20_26/0.16)]">
+            <div className="overflow-hidden rounded-xl bg-[#114232]">
                 <Picture image={image} />
                 <div className="flex items-end gap-3 px-3 py-2">
                     <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 text-[0.9375rem] font-medium leading-snug">{title}</p>
-                        <p className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug text-[#54656f]">{description}</p>
-                        <p className="mt-0.5 text-[0.8125rem] text-[#54656f]">{DOMAIN}</p>
+                        <p className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug text-[#a3b8ae]">{description}</p>
+                        <p className="mt-0.5 text-[0.8125rem] text-[#a3b8ae]">{DOMAIN}</p>
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element -- the very file that other apps fetch */}
                     <img src="/leaf-icon-bare.png" alt="" width={512} height={512} className="size-9 shrink-0" />
                 </div>
             </div>
-            <p className="px-2 pb-1 pt-1.5 text-[0.9375rem] leading-snug text-[#027eb5] wrap-anywhere">
+            <p className="px-2 pb-1 pt-1.5 text-[0.9375rem] leading-snug text-[#53bdeb] wrap-anywhere">
                 https://{DOMAIN}
                 {path}
             </p>

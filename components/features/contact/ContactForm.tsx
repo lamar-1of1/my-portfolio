@@ -11,9 +11,8 @@ import { cn } from "@/lib/utils";
 /** Meant to be public. The messages go to Lamar's inbox through web3forms.com. */
 const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "88e57f5e-615d-45a0-89db-0c2f9aac8c07";
 
-// Links, scripts and HTML are turned away before anything is sent.
-const BLOCKED =
-    /(<\s*\/?\s*script\b|<\/?[a-z][\s\S]*>|javascript\s*:|data\s*:|vbscript\s*:|https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,}(?:\/|\b))/i;
+// Only code is turned away. Websites and email addresses are welcome.
+const CODE = /<\s*\/?\s*[a-z][\w-]*(\s[^<>]*)?\/?>|javascript\s*:/i;
 const NAME = /^[\p{L}\p{M}\s.'\u2019-]+$/u;
 const EMAIL = /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 
@@ -21,7 +20,7 @@ const NOTES = {
     sent: "Message sent. I\u2019ll get back to you soon.",
     failed: "That didn\u2019t send. Please try again.",
     empty: "Write a few words about it first.",
-    blocked: "Links can\u2019t be sent from here. Please take them out.",
+    code: "Code can\u2019t be sent from here. Please take it out.",
     name: "Names can only have letters, spaces, hyphens and apostrophes.",
     email: "That email address doesn\u2019t look right.",
 };
@@ -47,7 +46,7 @@ export function ContactForm({ className }: { className?: string }) {
         if (!NAME.test(name)) return setNote("name");
         if (!EMAIL.test(email)) return setNote("email");
         if (!message) return setNote("empty");
-        if (BLOCKED.test(message)) return setNote("blocked");
+        if (CODE.test(message)) return setNote("code");
 
         setIsSending(true);
         setNote(undefined);

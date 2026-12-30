@@ -2,7 +2,7 @@
 export interface Story {
     /** One short sentence, said first. */
     line: string;
-    /** The same on its card, in at most 50 letters so it fits on two lines. */
+    /** The same on its card, in at most 40 letters so it fits on one line under the name. */
     short: string;
     parts: {
         title: string;
@@ -17,7 +17,7 @@ export interface Story {
 export const STORIES: Record<string, Story> = {
     "st-joseph-unveiling-our-legacy": {
         line: "The landmarks of a Barbados parish, gathered on one map with its community.",
-        short: "The landmarks of a Barbados parish, on one map.",
+        short: "Discover the landmarks of St. Joseph.",
         parts: [
             {
                 title: "The parish",
@@ -44,7 +44,7 @@ export const STORIES: Record<string, Story> = {
     },
     "taste-barbados": {
         line: "Find your next favourite food spot in Barbados.",
-        short: "Find your next favourite food spot in Barbados.",
+        short: "Find your next favourite food spot.",
         parts: [
             {
                 title: "The problem",
@@ -52,7 +52,7 @@ export const STORIES: Record<string, Story> = {
             },
             {
                 title: "What I did",
-                text: "I worked on the brand, the product design and the code, front end and back end. I also helped design the launch marketing and social media graphics.",
+                text: "I co-founded it with Shaquon, and worked on the brand, the product design and the code, front end and back end. I also helped design the launch marketing and social media graphics.",
             },
             {
                 title: "Finding food",
@@ -73,11 +73,32 @@ export const STORIES: Record<string, Story> = {
             },
         ],
     },
-    // Its story is still to be written.
     wuna: {
         line: "A Barbados studio that builds websites, apps and prototypes.",
-        short: "A Barbados studio building websites and apps.",
-        parts: [],
+        short: "A Barbados studio for websites and apps.",
+        parts: [
+            {
+                title: "Why we started",
+                text: "Barbados is full of good businesses that are hard to find online. Shaquon and I started Wuna to help them, and we do all the work ourselves.",
+            },
+            {
+                title: "What I did",
+                text: "I worked on the product design and the code: the studio page, the home page’s sections, the menus, the pricing and project pages, the globe at the foot of every page and the pictures on shared links.",
+            },
+            {
+                title: "The look",
+                isPainted: true,
+                text: "Waves of indigo, pink and orange open the home page, drawn live with a light film grain. Chalk sketches draw themselves in, and a moon rises as you reach the end of each page.",
+            },
+            {
+                title: "For the customers",
+                text: "Each service has its own page, from websites and apps to automation and creative work. The prices are there for anyone to see, and a form sends each enquiry straight to us.",
+            },
+            {
+                title: "Where it is now",
+                text: "Launched in December 2026, after three weeks of work, and open for new projects.",
+            },
+        ],
     },
 };
 

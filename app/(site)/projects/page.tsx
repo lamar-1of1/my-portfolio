@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 
 import { ProjectList } from "@/components/features/projects/ProjectList";
 import { Stage } from "@/components/layout/Stage";
+import { shareAs } from "@/lib/share";
 
 const title = "Projects | Lamar";
-const description = "Websites and apps by Lamar: a map of a Barbados parish, a guide to the island\u2019s food spots, and the studio Wuna.";
-const images = [{ url: "/assets/social-preview.jpg", width: 1200, height: 630, alt: "A white leaf logo on a painted pond" }];
+const description = "A map of a Barbados parish, a guide to the island\u2019s food spots, and the studio I co-founded.";
 
 export const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: "/projects" },
-    openGraph: { type: "website", title, description, images },
-    twitter: { card: "summary_large_image", creator: "@mxtro1OF1", title, description, images },
+    ...shareAs({ path: "/projects", title, description, picture: "projects", alt: "Three projects side by side, each with a view of its site above its logo" }),
 };
 
 export default function ProjectsPage() {

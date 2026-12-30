@@ -15,7 +15,7 @@ const watchClock = (update: () => void) => {
 const thisMinute = () => Math.floor(Date.now() / 60_000);
 
 interface BarbadosClockProps {
-    /** Without the rings of water, in the colour and size of the words around it. */
+    /** Without the rings of water, in the colour of the words around it. */
     isPlain?: boolean;
 }
 
@@ -29,7 +29,8 @@ export function BarbadosClock({ isPlain = false }: BarbadosClockProps) {
 
     const clock = (
         <>
-            <svg viewBox="0 0 20 20" aria-hidden="true" className="size-[1.15em] shrink-0">
+            {/* Its middle is level with the middle of the numbers. The moon is off to one side of its circle, so it has its own box. */}
+            <svg viewBox={isNight ? "1.56 2.44 16 16" : "0 0 20 20"} aria-hidden="true" className="mr-[0.3em] inline-block size-[1em] align-[-0.15em]">
                 {isNight ? (
                     <path d="M16.6 12.4A7.2 7.2 0 0 1 7.6 3.4 7.2 7.2 0 1 0 16.6 12.4Z" fill="#8f86d6" />
                 ) : (
@@ -50,8 +51,8 @@ export function BarbadosClock({ isPlain = false }: BarbadosClockProps) {
     );
 
     return isPlain ? (
-        <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums", appear)}>{clock}</span>
+        <span className={cn("whitespace-nowrap tabular-nums", appear)}>{clock}</span>
     ) : (
-        <Ripples className={cn("text-[0.84em] text-ink", appear)}>{clock}</Ripples>
+        <Ripples className={cn("text-ink", appear)}>{clock}</Ripples>
     );
 }

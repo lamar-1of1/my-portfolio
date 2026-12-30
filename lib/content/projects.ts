@@ -63,7 +63,7 @@ const allProjects: ProjectItem[] = [
     liveUrl: 'https://st-joseph-legacy-project-three.vercel.app/',
     credits: [
       {
-        name: 'Shaquon Hamilton',
+        name: 'Shaquon',
         url: 'https://www.shaquonhamilton.com',
       },
     ],
@@ -104,9 +104,9 @@ const allProjects: ProjectItem[] = [
     projectStatus: 'Completed',
     year: '2026',
     client: 'N/A',
-    role: 'Product Design & Coder',
+    role: 'Co-founder, product design & code',
     industry: 'Food & Drink, Restaurants, Tourism & Travel, Hospitality, Local Business, Community, Small Business, Marketplace / Directory, Caribbean, Barbados',
-    timeline: '5 weeks',
+    timeline: '13 weeks',
     title: 'Taste Barbados',
     subtitle:
       'Finding your next favourite food spot in Barbados, all in one place.',
@@ -114,7 +114,7 @@ const allProjects: ProjectItem[] = [
     video: '/assets/taste-barbados-cover.mp4',
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'shadcn/ui', 'Motion', 'GSAP', 'Mapbox', 'Supabase', 'Resend', 'OpenAI', 'Vercel', 'Claude Code'],
     overview:
-      'Taste Barbados is a food discovery site for Barbados founded by Lamar Cox (myself) and Shaquon Hamilton. It brings together restaurants, bakeries, food trucks, rum shops, cafés, caterers and roadside stalls, so locals and visitors can find somewhere good to eat without digging through scattered social media pages. People can browse spots on a map, filter by what they’re craving, save favourites, and ask an AI assistant for recommendations. Business owners can apply to list their spot and manage it themselves.',
+      'Taste Barbados is a food discovery site for Barbados founded by Lamar Cox (myself) and Shaquon. It brings together restaurants, bakeries, food trucks, rum shops, cafés, caterers and roadside stalls, so locals and visitors can find somewhere good to eat without digging through scattered social media pages. People can browse spots on a map, filter by what they’re craving, save favourites, and ask an AI assistant for recommendations. Business owners can apply to list their spot and manage it themselves.',
     myRole:
       'Full-stack developer, product designer and marketing designer. Holistically, I assisted in the brand and visual identity, product and UX design, information design, responsive layout, and front-end and back-end development. I also assisted with designing the launch marketing and social media launch graphics.',
     problems:
@@ -126,7 +126,7 @@ const allProjects: ProjectItem[] = [
     liveUrl: 'https://tastebarbados.app/',
     credits: [
       {
-        name: 'Shaquon Hamilton',
+        name: 'Shaquon',
         url: 'https://www.shaquonhamilton.com',
       },
     ],
@@ -218,7 +218,7 @@ const allProjects: ProjectItem[] = [
       'The final page makes the foresight offer easier to evaluate and gives the project a stronger editorial presence.',
     liveUrl: '/projects/navigating-change-with-strategic-foresight',
   },
-  // Only what Wuna's own site and code say. The empty fields are still to be written.
+  // Only what Wuna's own site and code say. Its story is in stories.ts, so the longer fields here are empty.
   {
     id: 7,
     slug: 'wuna',
@@ -226,13 +226,13 @@ const allProjects: ProjectItem[] = [
     projectStatus: 'In Progress',
     year: '2026',
     client: '',
-    role: 'Co-founder',
+    role: 'Co-founder, product design & code',
     industry: '',
-    timeline: '',
+    timeline: '3 weeks',
     title: 'Wuna',
     subtitle: 'A Barbados studio that builds websites, apps and prototypes.',
-    image: '/assets/social-preview.jpg',
-    techStack: ['Next.js', 'TypeScript', 'Tailwind'],
+    image: '/assets/links/wuna.jpg',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'WebGL', 'Vite', 'Node.js', 'Python', 'OpenAI', 'Resend', 'Vercel', 'GitHub', 'Claude Code'],
     overview: '',
     myRole: '',
     problems: '',
@@ -241,7 +241,7 @@ const allProjects: ProjectItem[] = [
     liveUrl: 'https://wunastudio.com/',
     credits: [
       {
-        name: 'Shaquon Hamilton',
+        name: 'Shaquon',
         url: 'https://www.shaquonhamilton.com',
       },
     ],

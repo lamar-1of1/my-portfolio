@@ -6,6 +6,7 @@ import { About } from "@/components/features/home/About";
 import { BarbadosClock } from "@/components/features/home/BarbadosClock";
 import { Experience } from "@/components/features/home/Experience";
 import { GithubActivity } from "@/components/features/home/GithubActivity";
+import { LogoStack } from "@/components/features/home/LogoStack";
 import { ProjectStack } from "@/components/features/home/ProjectStack";
 import { Tools } from "@/components/features/home/Tools";
 import { WunaSection } from "@/components/features/home/WunaSection";
@@ -94,6 +95,9 @@ export default function Page() {
                         <ProjectStack />
                         <WunaSection />
                     </Part>
+                    <Part id="logos" title="Logos" aside={<AllProjectsLink of="logos" />}>
+                        <LogoStack />
+                    </Part>
                     <Part id="about" title="About" paint="leaf">
                         <About />
                         <Experience />
@@ -114,9 +118,12 @@ export default function Page() {
             <Words>
                 Based in{" "}
                 <b className="whitespace-nowrap">
-                    <BarbadosFlag className="mr-[0.15em]" /> Barbados
+                    <BarbadosFlag /> Barbados
                 </b>{" "}
-                <BarbadosClock />, working with people anywhere.
+                <span className="whitespace-nowrap">
+                    <BarbadosClock />,
+                </span>{" "}
+                working with people anywhere.
             </Words>
         </Stage>
     );

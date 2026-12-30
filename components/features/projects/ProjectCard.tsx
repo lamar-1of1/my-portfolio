@@ -1,34 +1,34 @@
+import { ArrowRight } from "lucide-react";
+
 import { StopLink } from "@/components/layout/StopLink";
-import gloss from "@/components/shared/Gloss.module.css";
 import { getProjectBySlug } from "@/lib/content/projects";
 import type { Stop } from "@/lib/content/stops";
 import { STORIES } from "@/lib/content/stories";
 import { cn } from "@/lib/utils";
 
 import styles from "./ProjectCard.module.css";
+import { ProjectFilm } from "./ProjectFilm";
 
-/* eslint-disable @next/next/no-img-element -- the covers are already the size they are shown at */
+/* eslint-disable @next/next/no-img-element -- the pictures are already the size they are shown at */
 
-/** The colours around each cover. */
+/** Each project's own colour. */
 const LOOKS: Record<string, string> = {
     "st-joseph-unveiling-our-legacy": styles.parish,
     "taste-barbados": styles.taste,
     wuna: styles.studio,
 };
 
-/** The home pages of the real sites, put together by design-samples/cards/sites.cjs and covers.cjs. */
-const cover = (slug: string, shape: "tall" | "wide" | "small") => `/assets/cards/${slug}-${shape}.webp`;
+/** The real site's home page, long enough to run on behind the buttons. Made by design-samples/cards/sites.cjs and pictures.cjs. */
+const picture = (slug: string) => `/assets/cards/${slug}-window.webp`;
 
 interface ProjectCardProps {
     project: Stop;
     /** One to its site and one to its page. Without them its name leads to its page. */
     hasButtons?: boolean;
-    /** When the card is wider than it is tall, as a media query. */
-    wideWhen?: string;
 }
 
-/** A project's own site, over a blur of its colours. Pressing it anywhere opens the project, and its icon flies to the title. */
-export function ProjectCard({ project, hasButtons = false, wideWhen }: ProjectCardProps) {
+/** A project's name on its own colour, and below it a film of its site, or a picture that fades out behind the buttons. Pressing it anywhere opens the project, and its icon flies to the title. */
+export function ProjectCard({ project, hasButtons = false }: ProjectCardProps) {
     const { href, icon, label } = project;
     const slug = href.split("/").at(-1) ?? "";
     const { liveUrl, subtitle } = getProjectBySlug(slug) ?? {};
@@ -36,17 +36,13 @@ export function ProjectCard({ project, hasButtons = false, wideWhen }: ProjectCa
 
     return (
         <div className={cn(styles.card, LOOKS[slug])} data-buttons={hasButtons || undefined}>
-            <picture className={styles.cover}>
-                {wideWhen && <source media={wideWhen} srcSet={cover(slug, "wide")} width={1452} height={968} />}
-                <img src={cover(slug, hasButtons ? "small" : "tall")} alt="" width={1080} height={1440} loading="lazy" decoding="async" draggable={false} />
-            </picture>
-            <div className={styles.words}>
-                <div className={styles.top}>
-                    {icon && (
-                        <span aria-hidden="true" className={cn(gloss.tile, styles.tile)}>
-                            <img id={iconId} src={icon} alt="" width={40} height={40} draggable={false} />
-                        </span>
-                    )}
+            <div data-head className={styles.top}>
+                {icon && (
+                    <span aria-hidden="true" className={styles.tile}>
+                        <img id={iconId} src={icon} alt="" width={40} height={40} draggable={false} />
+                    </span>
+                )}
+                <div className={styles.words}>
                     <h3 className={styles.name}>
                         {hasButtons ? (
                             label
@@ -56,8 +52,20 @@ export function ProjectCard({ project, hasButtons = false, wideWhen }: ProjectCa
                             </StopLink>
                         )}
                     </h3>
+                    {!hasButtons && <p className={styles.line}>{STORIES[slug]?.short ?? subtitle}</p>}
                 </div>
-                <p className={styles.line}>{STORIES[slug]?.short ?? subtitle}</p>
+                {!hasButtons && (
+                    <span aria-hidden="true" className={styles.arrow}>
+                        <ArrowRight />
+                    </span>
+                )}
+            </div>
+            <div className={styles.cover}>
+                {hasButtons ? (
+                    <img src={picture(slug)} alt="" width={1170} height={1080} loading="lazy" decoding="async" draggable={false} className={styles.window} />
+                ) : (
+                    <ProjectFilm name={slug} title={label} isFurtherDown isInCard />
+                )}
             </div>
             {hasButtons && (
                 <div className={styles.buttons}>

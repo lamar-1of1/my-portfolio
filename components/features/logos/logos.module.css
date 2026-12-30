@@ -1,0 +1,64 @@
+/* Each logo's own colour, its arrow, and what it lies on. The rest of its card is ProjectCard.module.css. */
+.lamar {
+    --own: #1a58a3;
+    --go: #3d93d3;
+    --icon: 80%;
+    --behind: linear-gradient(rgb(18 72 138 / 0.3), rgb(18 72 138 / 0.3)), url("/assets/logos/lamar-pond.webp") center / cover;
+    --tall: 62%;
+}
+
+/* The red light behind it is from the logo's own artwork. */
+.machel {
+    --own: #6a0d13;
+    --go: #c8161f;
+    --icon: 92%;
+    --behind: radial-gradient(75% 90% at 50% 38%, #4c080e, #26080b 50%, #0d0b0b);
+    --tall: 80%;
+}
+
+.cover,
+.picture {
+    position: relative;
+    background: var(--behind);
+    color: #fff;
+}
+
+/* In the middle and always whole, whatever shape it is in, and never what decides that shape. */
+.mark {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 82%;
+    height: var(--tall);
+    object-fit: contain;
+}
+
+.picture {
+    aspect-ratio: 16 / 10;
+    overflow: clip;
+    border-radius: var(--radius-panel);
+}
+
+.picture[data-shows="wide"],
+.picture[data-shows="light"] {
+    aspect-ratio: 16 / 7;
+}
+
+.picture[data-shows="light"],
+.picture[data-shows="small"] {
+    background: #fffefb;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    color: var(--color-deep);
+}
+
+.picture[data-shows="small"] {
+    aspect-ratio: auto;
+}
+
+.small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.25rem;
+    padding: 2.25rem;
+}

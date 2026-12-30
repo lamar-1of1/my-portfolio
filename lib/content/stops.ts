@@ -1,16 +1,6 @@
 import type { WaterScene } from "@/components/features/home/leaf-pond-scene";
+import { LOGOS } from "@/lib/content/logos";
 import { cardData } from "@/lib/content/projects";
-
-/** What the site's water colours become on a project's page. */
-export interface ProjectColours {
-    pond: string;
-    deep: string;
-    lagoon: string;
-    shallow: string;
-    mist: string;
-    /** Turns the painted strokes towards them. */
-    strokes: string;
-}
 
 export interface Stop {
     /** A page, or a section of the home page after a #. */
@@ -22,34 +12,35 @@ export interface Stop {
     section?: string;
     /** This one is the title of its section. */
     isTitle?: boolean;
-    /** Only projects have one. */
+    /** Only projects and logos have one. */
     icon?: string;
-    /** The pond's colours while this project is open. Everywhere else it only follows the time of day. */
+    /** The pond's colours while this project or logo is open. Everywhere else it follows the time of day. */
     scene?: WaterScene;
-    colours?: ProjectColours;
 }
 
-/** The icon, colours and short name of each project. A project without colours here keeps the plain pond. */
-const PROJECT_LOOKS: Record<string, Pick<Stop, "icon" | "scene" | "colours"> & { label?: string }> = {
-    // Atlantic green, for the parish on the hills above Bathsheba.
+/** The icon, pond and short name of each project. A project without a scene here keeps the plain pond. */
+const PROJECT_LOOKS: Record<string, Pick<Stop, "icon" | "scene"> & { label?: string }> = {
+    // The view at the top of its site: a blue sea and pale sky, with the green hills as shade.
     "st-joseph-unveiling-our-legacy": {
         label: "Unveiling Our Legacy",
         icon: "/assets/projects/st-joseph.png",
-        scene: { deep: "#14524f", middle: "#3f9080", pale: "#bcd9a6", leaf: "#f4ffe2" },
-        colours: { pond: "#2a7a6c", deep: "#14524f", lagoon: "#6fb59a", shallow: "#bcd9a6", mist: "#dcebcf", strokes: "hue-rotate(-38deg) saturate(0.85)" },
+        scene: { deep: "#143f2a", middle: "#2b84bd", pale: "#a5e8f2", leaf: "#f4ffd8" },
     },
-    // Its own sky blue and gold.
+    // Its own gold, wheat and brown.
     "taste-barbados": {
         icon: "/assets/projects/taste-barbados.png",
-        scene: { deep: "#0d7690", middle: "#38b4c4", pale: "#f6dc8a", leaf: "#fff3cd" },
-        colours: { pond: "#0d7a90", deep: "#0b6076", lagoon: "#efc04a", shallow: "#f6dc8a", mist: "#fbeec4", strokes: "hue-rotate(-16deg)" },
+        scene: { deep: "#8a3f14", middle: "#ea9414", pale: "#ffe3a4", leaf: "#fff0c8" },
     },
-    // Its ink and cream, as deep water at the edge of pale sand.
+    // The waves across the top of its site, indigo to pink to orange.
     wuna: {
         icon: "/assets/projects/wuna-mark.svg",
-        scene: { deep: "#1f3038", middle: "#5f8690", pale: "#eadfc4", leaf: "#fdf5e3" },
-        colours: { pond: "#48636c", deep: "#1f3038", lagoon: "#d3b87e", shallow: "#eadfc4", mist: "#f3ead4", strokes: "saturate(0.4) hue-rotate(-12deg)" },
+        scene: { deep: "#3428a6", middle: "#e0488f", pale: "#ff9f5e", leaf: "#ffe6da" },
     },
+};
+
+/** The pond while a logo is open. Lamar's own keeps the plain pond, which it comes from. */
+const LOGO_SCENES: Record<string, WaterScene | undefined> = {
+    "machel-tv": { deep: "#1c0507", middle: "#a3141d", pale: "#f0796a", leaf: "#ffe9cf" },
 };
 
 /** Everywhere there is to go, in the order the list shows them and the home page has them. The first and last are set apart, at the top and bottom. */
@@ -62,7 +53,14 @@ export const STOPS: Stop[] = [
         icon: PROJECT_LOOKS[slug]?.icon,
         section: "Projects",
         scene: PROJECT_LOOKS[slug]?.scene,
-        colours: PROJECT_LOOKS[slug]?.colours,
+    })),
+    { href: "/logos", at: "logos", label: "Logos", section: "Logos", isTitle: true },
+    ...LOGOS.map(({ slug, name, icon }) => ({
+        href: `/logos/${slug}`,
+        label: name,
+        icon,
+        section: "Logos",
+        scene: LOGO_SCENES[slug],
     })),
     { href: "/#about", label: "About" },
     { href: "/#contact", label: "Let\u2019s talk" },

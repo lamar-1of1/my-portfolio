@@ -56,7 +56,7 @@ export interface WaterScene {
 }
 
 /** How much of the painting's own colours a scene covers. The rest keeps it looking painted. */
-const COVER = 0.84;
+const COVER = 0.92;
 
 /** The four colours for the shaders, then how strongly they show. No scene is the painting as it is. */
 const paletteOf = (scene?: WaterScene) => ({
@@ -78,7 +78,9 @@ vec3 recolour(vec3 c, float x) {
     vec3 after = mix(c, mix(mix(uTo[0], uTo[1], lo), uTo[2], hi), uCover.y);
     return mix(before, after, reached(x));
 }
-vec3 relit(vec3 c, float x) { return c * mix(uFrom[3], uTo[3], reached(x)); }`;
+vec3 relit(vec3 c, float x) { return c * mix(uFrom[3], uTo[3], reached(x)); }
+// Night and sunset barely touch a project's colours, so they are its own at any hour.
+vec2 skyOver(vec2 sky, float x) { return sky * (1.0 - mix(uCover.x, uCover.y, reached(x))); }`;
 
 /** Seconds the swell takes to cross when the page changes. */
 const SWEEP_TIME = 2;
@@ -212,17 +214,18 @@ void main() {
         paint = mix(paint, vec3(0.16, 0.50, 0.74), dark * 0.42);
         paint = recolour(paint, p.x + sway * 120.0);
         vec3 light = mix(vec3(0.992, 0.973, 0.925), vec3(0.984, 0.855, 0.765), smoothstep(0.55, 0.62, noise(vec2(u / 170.0, v / 34.0) + 5.0)));
+        vec2 sky = skyOver(uSky, p.x + sway * 120.0);
         // At sunset the light turns gold; by moonlight it gathers into one bright path.
         float off = (p.x - 470.0 + sway * 60.0) / 170.0, path = exp(-off * off);
-        light = mix(light, vec3(1.0, 0.80, 0.52), uSky.y * 0.6 * (1.0 - uSky.x));
-        light = mix(light, mix(vec3(0.36, 0.50, 0.80), vec3(0.93, 0.95, 1.0), path), uSky.x);
-        paint = relight(paint, uSky, 1.0);
+        light = mix(light, vec3(1.0, 0.80, 0.52), sky.y * 0.6 * (1.0 - sky.x));
+        light = mix(light, mix(vec3(0.36, 0.50, 0.80), vec3(0.93, 0.95, 1.0), path), sky.x);
+        paint = relight(paint, sky, 1.0);
         // Light gathered into a slow net by the surface above it.
         float net = pow(1.0 - abs(2.0 * living((p + bend * 1.6) / vec2(64.0, 26.0), t * 0.45) - 1.0), 7.0);
         paint = mix(paint, light, net * 0.17);
         paint = mix(paint, light, max(fleck, hair * 0.8));
         paint = mix(paint, light, clamp(ring, 0.0, 1.0) * 0.5) * (1.0 - 0.26 * clamp(-ring, 0.0, 1.0));
-        paint = mix(paint, mix(vec3(0.996, 0.984, 0.949), vec3(0.70, 0.80, 0.97), uSky.x), crest * 0.55);
+        paint = mix(paint, mix(vec3(0.996, 0.984, 0.949), vec3(0.70, 0.80, 0.97), sky.x), crest * 0.55);
         // A little darker at the very top, so the white logo and menu always show.
         if (uBar > 0.0) paint *= mix(0.84, 1.0, smoothstep(uBar * 0.4, uBar * 1.5, p.y));
         col = mix(uPaper, paint, under);
@@ -270,11 +273,11 @@ void main() {
         vec2 edge = smoothstep(vec2(0.0), vec2(0.07), min(vCorner, 1.0 - vCorner));
         float water = texture(uWater, vec2((vPlace.x + 960.0) / 3000.0, clamp(vPlace.y, 1.0, 479.0) / 480.0)).a;
         float a = shape * edge.x * edge.y * water * uShadow * uFade;
-        colour = vec4(relight(recolour(vec3(0.06, 0.25, 0.45), vPlace.x) * 0.9, uSky, 1.0) * a, a);
+        colour = vec4(relight(recolour(vec3(0.06, 0.25, 0.45), vPlace.x) * 0.9, skyOver(uSky, vPlace.x), 1.0) * a, a);
         return;
     }
     vec4 c = texture(uPieces, vUv) * uFade;
-    colour = vec4(relight(relit(c.rgb / max(c.a, 0.004), vPlace.x), uSky, 0.8) * c.a, c.a);
+    colour = vec4(relight(relit(c.rgb / max(c.a, 0.004), vPlace.x), skyOver(uSky, vPlace.x), 0.8) * c.a, c.a);
 }`;
 
 interface Draw {

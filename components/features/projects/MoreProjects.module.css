@@ -46,8 +46,6 @@
 }
 
 .place {
-    --ratio: 3 / 4;
-
     flex: 0 0 min(86%, 21.25rem);
     scroll-snap-align: start;
 }
@@ -66,16 +64,12 @@
         padding: 0;
         overflow: visible;
     }
-
-    .place {
-        --ratio: 4 / 5;
-    }
 }
 
 /* A phone on its side, where a taller card would not fit. */
 @media (width >= 40rem) and (height < 36rem) {
     .place {
-        --ratio: 5 / 4;
+        --ratio: 8 / 5;
     }
 }
 

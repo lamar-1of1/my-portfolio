@@ -47,16 +47,16 @@
 
 /* Two rings either side of a few words, as if they had just touched the water. */
 .ripples {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.34em;
     white-space: nowrap;
 }
 
+/* On the same line as the words, with its middle level with the middle of their capitals. */
 .ring {
-    flex: none;
+    display: inline-block;
     width: 0.66em;
     height: 1.1em;
+    margin-right: 0.34em;
+    vertical-align: -0.2em;
     fill: none;
     stroke: var(--color-lagoon);
     stroke-width: 1.9;
@@ -70,6 +70,7 @@
 }
 
 .ring:last-child {
+    margin: 0 0 0 0.34em;
     scale: -1 1;
     translate: calc(var(--drift, 0) * -0.55em) 0;
 }
