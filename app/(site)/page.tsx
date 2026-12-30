@@ -95,7 +95,7 @@ export default function Page() {
                         <ProjectStack />
                         <WunaSection />
                     </Part>
-                    <Part id="logos" title="Logos" aside={<AllProjectsLink of="logos" />}>
+                    <Part id="logos" title="Logos">
                         <LogoStack />
                     </Part>
                     <Part id="about" title="About" paint="leaf">

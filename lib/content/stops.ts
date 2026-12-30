@@ -1,5 +1,4 @@
 import type { WaterScene } from "@/components/features/home/leaf-pond-scene";
-import { LOGOS } from "@/lib/content/logos";
 import { cardData } from "@/lib/content/projects";
 
 export interface Stop {
@@ -12,9 +11,9 @@ export interface Stop {
     section?: string;
     /** This one is the title of its section. */
     isTitle?: boolean;
-    /** Only projects and logos have one. */
+    /** Only projects have one. */
     icon?: string;
-    /** The pond's colours while this project or logo is open. Everywhere else it follows the time of day. */
+    /** The pond's colours while this project is open. Everywhere else it follows the time of day. */
     scene?: WaterScene;
 }
 
@@ -38,11 +37,6 @@ const PROJECT_LOOKS: Record<string, Pick<Stop, "icon" | "scene"> & { label?: str
     },
 };
 
-/** The pond while a logo is open. Lamar's own keeps the plain pond, which it comes from. */
-const LOGO_SCENES: Record<string, WaterScene | undefined> = {
-    "machel-tv": { deep: "#1c0507", middle: "#a3141d", pale: "#f0796a", leaf: "#ffe9cf" },
-};
-
 /** Everywhere there is to go, in the order the list shows them and the home page has them. The first and last are set apart, at the top and bottom. */
 export const STOPS: Stop[] = [
     { href: "/", label: "Lamar" },
@@ -54,14 +48,7 @@ export const STOPS: Stop[] = [
         section: "Projects",
         scene: PROJECT_LOOKS[slug]?.scene,
     })),
-    { href: "/logos", at: "logos", label: "Logos", section: "Logos", isTitle: true },
-    ...LOGOS.map(({ slug, name, icon }) => ({
-        href: `/logos/${slug}`,
-        label: name,
-        icon,
-        section: "Logos",
-        scene: LOGO_SCENES[slug],
-    })),
+    { href: "/#logos", label: "Logos" },
     { href: "/#about", label: "About" },
     { href: "/#contact", label: "Let\u2019s talk" },
 ];

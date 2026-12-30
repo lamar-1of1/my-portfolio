@@ -1,0 +1,46 @@
+/* Each logo's own colour, and what it lies on. The rest of the card is ProjectCard.module.css. */
+.lamar {
+    --own: #1a58a3;
+    --behind: linear-gradient(rgb(18 72 138 / 0.3), rgb(18 72 138 / 0.3)), url("/assets/logos/lamar-pond.webp") center / cover;
+    --tall: 62%;
+}
+
+/* The red light behind it is from the logo's own artwork. */
+.machel {
+    --own: #6a0d13;
+    --behind: radial-gradient(75% 90% at 50% 38%, #4c080e, #26080b 50%, #0d0b0b);
+    --tall: 80%;
+}
+
+/* Holding a finger on it does nothing. */
+.cover {
+    position: relative;
+    background: var(--behind);
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* In the middle and always whole, whatever shape the card is, and never what decides that shape. */
+.mark {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 82%;
+    height: var(--tall);
+}
+
+.machelMark {
+    background: url("/assets/logos/machel-tv.webp") center / contain no-repeat;
+}
+
+.leaf {
+    width: 80%;
+    height: 80%;
+    color: var(--color-deep);
+}
+
+.face {
+    width: 92%;
+    height: 92%;
+    background: url("/assets/logos/machel-tv-face.webp") center / contain no-repeat;
+}

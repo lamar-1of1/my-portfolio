@@ -9,7 +9,7 @@ const RIPPLES = [
     "M100 346C140 359 182 366 225 366C262 366 298 355 324 341C338 333 351 345 341 353C312 374 270 386 226 386C180 386 135 374 98 354C90 349 94 343 100 346Z",
 ];
 
-/** The logo: a leaf resting on water, in the colour of the text around it. The same drawing is in public/logo.svg. */
+/** The logo: a leaf resting on water, in the colour of the text around it. */
 export function Logo({ isFloating = false, className }: { isFloating?: boolean; className?: string }) {
     return (
         <svg viewBox="28 12 380 380" fill="currentColor" aria-hidden="true" className={cn(isFloating && styles.floating, className)}>

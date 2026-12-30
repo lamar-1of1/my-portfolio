@@ -4,11 +4,8 @@ import type { ReactNode } from "react";
 
 import { metadata as site } from "@/app/layout";
 import { Stage } from "@/components/layout/Stage";
-import { LOGOS } from "@/lib/content/logos";
 import { cardData } from "@/lib/content/projects";
 
-import { metadata as logos } from "../logos/page";
-import { generateMetadata as logoMetadata } from "../logos/[slug]/page";
 import { metadata as projects } from "../projects/page";
 import { generateMetadata as projectMetadata } from "../projects/[slug]/page";
 
@@ -39,8 +36,6 @@ export default async function PreviewsPage() {
         ...(await Promise.all(
             cardData.map(async ({ slug }) => read(`/projects/${slug}`, await projectMetadata({ params: Promise.resolve({ slug }) }))),
         )),
-        read("/logos", logos),
-        ...(await Promise.all(LOGOS.map(async ({ slug }) => read(`/logos/${slug}`, await logoMetadata({ params: Promise.resolve({ slug }) }))))),
     ];
 
     return (
