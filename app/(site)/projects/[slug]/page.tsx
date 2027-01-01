@@ -126,6 +126,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                 {MADE_WITH}
                             </Arrive>
                             <ToolTiles tools={tools} className="mt-5" />
+                            {project.builtBy && (
+                                <Arrive as="p" className="mt-6 text-ink-soft">
+                                    {"Built by "}
+                                    {project.builtBy.url ? <DottedLink href={project.builtBy.url}>{project.builtBy.name}</DottedLink> : project.builtBy.name}
+                                </Arrive>
+                            )}
                             {isWithOthers && (
                                 <Arrive as="p" className="mt-6 text-ink-soft">
                                     {"Together with "}

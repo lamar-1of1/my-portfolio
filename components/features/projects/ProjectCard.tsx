@@ -16,7 +16,7 @@ const LOOKS: Record<string, string> = {
     "st-joseph-unveiling-our-legacy": styles.parish,
     "taste-barbados": styles.taste,
     wuna: styles.studio,
-    "bzara-beauty": styles.salon,
+    bzarabeauty: styles.salon,
 };
 
 /** The real site's home page, long enough to run on behind the buttons. Made by design-samples/cards/sites.cjs and pictures.cjs. */

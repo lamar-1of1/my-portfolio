@@ -36,8 +36,8 @@ const PROJECT_LOOKS: Record<string, Pick<Stop, "icon" | "scene"> & { label?: str
         scene: { deep: "#3428a6", middle: "#e0488f", pale: "#ff9f5e", leaf: "#ffe6da" },
     },
     // Its teal and mint, on the cream of its pages.
-    "bzara-beauty": {
-        icon: "/assets/projects/bzara-beauty.png",
+    bzarabeauty: {
+        icon: "/assets/projects/bzarabeauty.png",
         scene: { deep: "#073e3c", middle: "#007770", pale: "#cfe5e4", leaf: "#fffcf5" },
     },
 };

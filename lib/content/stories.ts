@@ -100,13 +100,13 @@ export const STORIES: Record<string, Story> = {
             },
         ],
     },
-    "bzara-beauty": {
+    bzarabeauty: {
         line: "Booking for a hair salon on Tudor Street in Bridgetown.",
         short: "Book a hair appointment in Bridgetown.",
         parts: [
             {
                 title: "The salon",
-                text: "Bzara Beauty braids and styles hair on Tudor Street in Bridgetown. Shaquon and I built its booking site through Wuna, so clients can book an appointment online.",
+                text: "bzarabeauty braids and styles hair on Tudor Street in Bridgetown. WUNA Studios built its booking site, so clients can book an appointment online.",
             },
             {
                 title: "What I did",

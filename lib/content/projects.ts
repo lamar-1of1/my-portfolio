@@ -26,6 +26,8 @@ export interface ProjectItem {
   solutions: string
   outcome: string
   credits?: ProjectCredit[]
+  /** The studio that built it, named on its page in place of the people it was made with. */
+  builtBy?: ProjectCredit
   /** Leave out to hide the "View website" button. */
   liveUrl?: string
   /** Hidden projects stay in this file but are not shown anywhere on the site. */
@@ -124,12 +126,10 @@ const allProjects: ProjectItem[] = [
     outcome:
       'Taste Barbados gives the island’s food scene one welcoming home, where people can discover local favourites and small businesses can be found. The platform is built and launching publicly, with a launch campaign across social media. Next we’ll grow the number of listed food spots and refine the experience based on how people use it.',
     liveUrl: 'https://tastebarbados.app/',
-    credits: [
-      {
-        name: 'Shaquon',
-        url: 'https://www.shaquonhamilton.com',
-      },
-    ],
+    builtBy: {
+      name: 'WUNA Studios',
+      url: 'https://wunastudio.com',
+    },
   },
   {
     id: 4,
@@ -246,34 +246,32 @@ const allProjects: ProjectItem[] = [
       },
     ],
   },
-  // From the salon's live site and the commits in its repo. Its story is in stories.ts, so the longer fields here are empty.
+  // From the salon's live site, bzarabeauty.com, and the commits in its repo. Its story is in stories.ts, so the longer fields here are empty.
   // To confirm with Lamar: the role wording, and the timeline (commits run from Dec 13 to Dec 30, 2026).
   {
     id: 8,
-    slug: 'bzara-beauty',
+    slug: 'bzarabeauty',
     tag: 'Beauty',
     projectStatus: 'Completed',
     year: '2026',
-    client: 'Bzara Beauty',
+    client: 'bzarabeauty',
     role: 'Product design & code',
     industry: 'Beauty, Hair Salon, Appointments & Booking, Small Business, Barbados',
     timeline: '3 weeks',
-    title: 'Bzara Beauty',
+    title: 'bzarabeauty',
     subtitle: 'Booking for a hair salon on Tudor Street in Bridgetown.',
-    image: '/assets/links/bzara-beauty.jpg',
+    image: '/assets/links/bzarabeauty.jpg',
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Supabase', 'Vercel', 'GitHub'],
     overview: '',
     myRole: '',
     problems: '',
     solutions: '',
     outcome: '',
-    liveUrl: 'https://bzarabeauty-booking.vercel.app/',
-    credits: [
-      {
-        name: 'Shaquon',
-        url: 'https://www.shaquonhamilton.com',
-      },
-    ],
+    liveUrl: 'https://bzarabeauty.com/',
+    builtBy: {
+      name: 'WUNA Studios',
+      url: 'https://wunastudio.com',
+    },
   },
 ]
 
