@@ -5,7 +5,7 @@ import { Stage } from "@/components/layout/Stage";
 import { shareAs } from "@/lib/share";
 
 const title = "Projects | Lamar";
-const description = "A map of a Barbados parish, a guide to the island\u2019s food spots, and the studio I co-founded.";
+const description = "A map of a Barbados parish, a guide to the island\u2019s food spots, the studio I co-founded, and a salon\u2019s booking site.";
 
 export const metadata: Metadata = {
     title,

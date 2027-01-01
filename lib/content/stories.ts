@@ -100,6 +100,33 @@ export const STORIES: Record<string, Story> = {
             },
         ],
     },
+    "bzara-beauty": {
+        line: "Booking for a hair salon on Tudor Street in Bridgetown.",
+        short: "Book a hair appointment in Bridgetown.",
+        parts: [
+            {
+                title: "The salon",
+                text: "Bzara Beauty braids and styles hair on Tudor Street in Bridgetown. Shaquon and I built its booking site through Wuna, so clients can book an appointment online.",
+            },
+            {
+                title: "What I did",
+                text: "I worked on the product design and the code: deposits, the page where clients move or cancel a booking, the owner's settings and alerts, a fuller admin, and the footer, drawn as ink pictures of the salon's tools.",
+            },
+            {
+                title: "Booking",
+                isPainted: true,
+                text: "Clients pick a day and a time that fits the whole appointment, choose from the salon's menu of braids, twists, locs and weaves, and can attach reference photos.",
+            },
+            {
+                title: "For the owner",
+                text: "She confirms each request, sees today's appointments and the week ahead, blocks time off, and edits her menu and prices herself.",
+            },
+            {
+                title: "Where it is now",
+                text: "Live and taking bookings.",
+            },
+        ],
+    },
 };
 
 export const MADE_WITH = "Made with";

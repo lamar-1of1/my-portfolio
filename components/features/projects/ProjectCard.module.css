@@ -45,6 +45,13 @@
     --icon: 76%;
 }
 
+.salon {
+    --own: #073e3c;
+    --main: #007770;
+    --go: #0a9488;
+    --icon: 80%;
+}
+
 .top {
     display: flex;
     align-items: center;

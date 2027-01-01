@@ -35,6 +35,11 @@ const PROJECT_LOOKS: Record<string, Pick<Stop, "icon" | "scene"> & { label?: str
         icon: "/assets/projects/wuna-mark.svg",
         scene: { deep: "#3428a6", middle: "#e0488f", pale: "#ff9f5e", leaf: "#ffe6da" },
     },
+    // Its teal and mint, on the cream of its pages.
+    "bzara-beauty": {
+        icon: "/assets/projects/bzara-beauty.png",
+        scene: { deep: "#073e3c", middle: "#007770", pale: "#cfe5e4", leaf: "#fffcf5" },
+    },
 };
 
 /** Everywhere there is to go, in the order the list shows them and the home page has them. The first and last are set apart, at the top and bottom. */

@@ -246,6 +246,35 @@ const allProjects: ProjectItem[] = [
       },
     ],
   },
+  // From the salon's live site and the commits in its repo. Its story is in stories.ts, so the longer fields here are empty.
+  // To confirm with Lamar: the role wording, and the timeline (commits run from Dec 13 to Dec 30, 2026).
+  {
+    id: 8,
+    slug: 'bzara-beauty',
+    tag: 'Beauty',
+    projectStatus: 'Completed',
+    year: '2026',
+    client: 'Bzara Beauty',
+    role: 'Product design & code',
+    industry: 'Beauty, Hair Salon, Appointments & Booking, Small Business, Barbados',
+    timeline: '3 weeks',
+    title: 'Bzara Beauty',
+    subtitle: 'Booking for a hair salon on Tudor Street in Bridgetown.',
+    image: '/assets/links/bzara-beauty.jpg',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Supabase', 'Vercel', 'GitHub'],
+    overview: '',
+    myRole: '',
+    problems: '',
+    solutions: '',
+    outcome: '',
+    liveUrl: 'https://bzarabeauty-booking.vercel.app/',
+    credits: [
+      {
+        name: 'Shaquon',
+        url: 'https://www.shaquonhamilton.com',
+      },
+    ],
+  },
 ]
 
 export const cardData: ProjectItem[] = allProjects.filter((project) => !project.hidden)
